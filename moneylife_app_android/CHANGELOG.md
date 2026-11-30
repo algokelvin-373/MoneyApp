@@ -12,6 +12,10 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Added
 
+- Onboarding satu kali dengan pengaturan budget awal opsional.
+- Pengaturan budget harian, waktu dan status notifikasi, backup/restore CSV, dan privasi.
+- Halaman Tentang MoneyLife dengan versi build, tautan project, dan feedback.
+
 - Aplikasi pencatatan pengeluaran harian untuk kategori Makan, Transport, dan
   Jajan, serta kategori Kebutuhan lain, Kebutuhan orang tua, dan Top Up Coins
   TikTok.

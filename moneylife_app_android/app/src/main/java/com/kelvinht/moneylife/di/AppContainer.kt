@@ -1,8 +1,10 @@
 package com.kelvinht.moneylife.di
 
 import android.content.Context
+import com.kelvinht.moneylife.core.util.DateUtils
 import com.kelvinht.moneylife.data.backup.CsvBackupManager
 import com.kelvinht.moneylife.data.local.MoneyLifeDatabase
+import com.kelvinht.moneylife.data.preferences.AppPreferences
 import com.kelvinht.moneylife.data.repository.DailyLimitRepositoryImpl
 import com.kelvinht.moneylife.data.repository.ExpenseRepositoryImpl
 import com.kelvinht.moneylife.data.repository.RoomTransactionRunner
@@ -32,6 +34,8 @@ import com.kelvinht.moneylife.domain.usecase.UpdateExpenseUseCase
  */
 class AppContainer(context: Context) {
     private val database: MoneyLifeDatabase = MoneyLifeDatabase.getInstance(context)
+
+    val preferences = AppPreferences(context)
 
     val csvBackupManager =
         CsvBackupManager(
@@ -81,4 +85,15 @@ class AppContainer(context: Context) {
     val observeSavingsBalance = ObserveSavingsBalanceUseCase(savingsRepository)
     val rolloverDailySavings =
         RolloverDailySavingsUseCase(expenseRepository, savingsRepository, transactionRunner)
+
+    /** Settle past days using their previous limit before changing today's default. */
+    suspend fun changeCurrentLimit(limit: Long): Boolean {
+        val today = DateUtils.todayKey()
+        rolloverDailySavings(
+            today,
+            limitForDate = { dateKey -> getDailyLimit(dateKey) },
+            snapshotDailyLimit = { dateKey -> snapshotDailyLimit(dateKey) },
+        )
+        return setDailyLimit(today, limit)
+    }
 }

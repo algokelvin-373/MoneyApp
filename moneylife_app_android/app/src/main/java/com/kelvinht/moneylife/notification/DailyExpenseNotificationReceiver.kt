@@ -27,20 +27,23 @@ class DailyExpenseNotificationReceiver : BroadcastReceiver() {
         context: Context,
         intent: Intent,
     ) {
+        val app = context.applicationContext as MoneyLifeApplication
+        if (!app.container.preferences.reminderSettings().enabled) return
         val dateKey =
             intent.getStringExtra(DailyExpenseNotificationScheduler.EXTRA_DATE_KEY)
                 ?: DailyExpenseNotificationScheduler.dateKeyForYesterday()
         val pendingResult = goAsync()
-        val app = context.applicationContext as MoneyLifeApplication
 
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val expenses = app.container.getDailyExpenses(dateKey).first()
-                DailyExpenseNotifier.show(
-                    context,
-                    dateKey,
-                    DailyBudget(dateKey, limit = 0L, expenses = expenses).spent,
-                )
+                if (app.container.preferences.reminderSettings().enabled) {
+                    DailyExpenseNotifier.show(
+                        context,
+                        dateKey,
+                        DailyBudget(dateKey, limit = 0L, expenses = expenses).spent,
+                    )
+                }
             } catch (exception: Exception) {
                 // A transient database or notification error must not prevent
                 // the next day's reminder from being scheduled.
