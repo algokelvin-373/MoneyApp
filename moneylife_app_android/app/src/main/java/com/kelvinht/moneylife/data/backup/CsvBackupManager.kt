@@ -227,8 +227,9 @@ class CsvBackupManager(
                         record[2].toLongOrNull()?.takeIf { it > 0L }
                             ?: throw IllegalArgumentException("ID pengeluaran tidak valid pada baris ${index + 2}")
                     require(expenseIds.add(expenseId)) { "ID pengeluaran duplikat pada baris ${index + 2}" }
-                    val category = record[3].takeIf(String::isNotBlank)
-                        ?: throw IllegalArgumentException("Kategori kosong pada baris ${index + 2}")
+                    val category =
+                        record[3].takeIf(String::isNotBlank)
+                            ?: throw IllegalArgumentException("Kategori kosong pada baris ${index + 2}")
                     require(runCatching { ExpenseCategory.valueOf(category) }.isSuccess) {
                         "Kategori tidak dikenal pada baris ${index + 2}"
                     }
