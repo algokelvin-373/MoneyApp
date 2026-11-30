@@ -59,4 +59,19 @@ class CalculateDailyBudgetUseCaseTest {
         assertEquals(15_000, budget.overSpent)
         assertEquals(100, budget.usagePercent)
     }
+
+    @Test
+    fun `tabungan increases savings without consuming daily budget`() {
+        val budget =
+            useCase(
+                dateKey = "2026-10-09",
+                expenses = listOf(expense(25_000, ExpenseCategory.TABUNGAN), expense(30_000, ExpenseCategory.MAKAN)),
+            )
+
+        assertEquals(30_000L, budget.spent)
+        assertEquals(70_000L, budget.remaining)
+        assertEquals(25_000L, budget.saved)
+        assertEquals(95_000L, budget.settledSavings)
+        assertEquals(25_000L, budget.spentByCategory(ExpenseCategory.TABUNGAN))
+    }
 }

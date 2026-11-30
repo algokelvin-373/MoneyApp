@@ -114,6 +114,7 @@ class AddExpenseViewModelTest {
                     ExpenseCategory.KEBUTUHAN_ORANG_TUA,
                     ExpenseCategory.TOP_UP_COINS_TIKTOK,
                     ExpenseCategory.UANG_AMAL,
+                    ExpenseCategory.TABUNGAN,
                 )
 
             newCategories.forEachIndexed { index, category ->

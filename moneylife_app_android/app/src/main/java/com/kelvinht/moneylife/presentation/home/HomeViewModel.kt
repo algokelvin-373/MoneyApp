@@ -136,7 +136,8 @@ class HomeViewModel(
             remaining = budget.remaining,
             overSpent = budget.overSpent,
             usagePercent = budget.usagePercent,
-            savingsBalance = savingsBalance,
+            savingsBalance =
+                savingsBalance + if (budget.dateKey == DateUtils.todayKey()) budget.saved else 0L,
             budgetStatus = status,
             spentByCategory = ExpenseCategory.entries.associateWith { budget.spentByCategory(it) },
             expenses = budget.expenses.map { it.toUiModel() },

@@ -111,6 +111,26 @@ class AddExpenseFlowTest {
     }
 
     @Test
+    fun selectingTabungan_addsToSavingsWithoutIncreasingExpenseTotal() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            openAddExpenseForm(scenario)
+
+            onView(withId(R.id.categoryTabungan)).perform(click())
+            onView(withId(R.id.inputAmount)).perform(replaceText("25000"), closeSoftKeyboard())
+            onView(withId(R.id.buttonSave)).perform(click())
+
+            await("tabungan bertambah tanpa mengubah total pengeluaran") {
+                onView(withId(R.id.textSpent)).check(matches(withText("Rp 0")))
+                onView(withId(R.id.textSavings)).check(matches(withText("Rp 25.000")))
+            }
+        }
+
+        val stored = storedExpenses(DateUtils.todayKey()).single()
+        assertEquals(ExpenseCategory.TABUNGAN.name, stored.category)
+        assertEquals(25_000L, stored.amount)
+    }
+
+    @Test
     fun addExpenseFormFitsWithoutScrollAndUsesCheckIcon() {
         ActivityScenario.launch(AddExpenseActivity::class.java).use { scenario ->
             onView(withId(R.id.inputAmount)).perform(closeSoftKeyboard())

@@ -1,6 +1,7 @@
 package com.kelvinht.moneylife.domain.usecase
 
 import com.kelvinht.moneylife.core.util.DateUtils
+import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.domain.repository.ExpenseRepository
 import com.kelvinht.moneylife.domain.repository.SavingsRepository
 import com.kelvinht.moneylife.domain.repository.TransactionRunner
@@ -59,11 +60,9 @@ class RolloverDailySavingsUseCase(
             var day = lastActive
             while (day.isBefore(today)) {
                 val dateKey = DateUtils.dateKey(day)
-                val spent = expenseRepository.getExpensesByDate(dateKey).sumOf { it.amount }
-                // A day without any spending means the whole daily limit was
-                // saved, a day over the limit saves nothing.
                 val dailyLimit = limitForDate(dateKey)
-                savings[dateKey] = (dailyLimit - spent).coerceAtLeast(0L)
+                val budget = DailyBudget(dateKey, dailyLimit, expenseRepository.getExpensesByDate(dateKey))
+                savings[dateKey] = budget.settledSavings
                 snapshotDailyLimit(dateKey)
                 day = day.plusDays(1)
             }

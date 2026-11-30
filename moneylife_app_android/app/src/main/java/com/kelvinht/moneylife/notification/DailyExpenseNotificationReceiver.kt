@@ -14,6 +14,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.kelvinht.moneylife.MoneyLifeApplication
+import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.R
 import com.kelvinht.moneylife.presentation.home.MainActivity
 import kotlinx.coroutines.CoroutineScope
@@ -35,7 +36,11 @@ class DailyExpenseNotificationReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val expenses = app.container.getDailyExpenses(dateKey).first()
-                DailyExpenseNotifier.show(context, dateKey, expenses.sumOf { it.amount })
+                DailyExpenseNotifier.show(
+                    context,
+                    dateKey,
+                    DailyBudget(dateKey, limit = 0L, expenses = expenses).spent,
+                )
             } catch (exception: Exception) {
                 // A transient database or notification error must not prevent
                 // the next day's reminder from being scheduled.

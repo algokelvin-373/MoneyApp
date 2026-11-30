@@ -19,7 +19,7 @@ object MonthlySummaryCsvExporter {
             ExpenseCategory.entries.forEach { category ->
                 add(
                     listOf(
-                        "PENGELUARAN_KATEGORI",
+                        if (category == ExpenseCategory.TABUNGAN) "TABUNGAN_KATEGORI" else "PENGELUARAN_KATEGORI",
                         category.displayName(),
                         (summary.categoryTotals[category] ?: 0L).toString(),
                     ),
@@ -36,6 +36,7 @@ object MonthlySummaryCsvExporter {
             ExpenseCategory.KEBUTUHAN_ORANG_TUA -> "Kebutuhan orang tua"
             ExpenseCategory.TOP_UP_COINS_TIKTOK -> "Top Up Coins TikTok"
             ExpenseCategory.UANG_AMAL -> "Uang Amal"
+            ExpenseCategory.TABUNGAN -> "Tabungan"
         }
 
     private fun String.escapeCsv(): String = "\"${replace("\"", "\"\"")}\""

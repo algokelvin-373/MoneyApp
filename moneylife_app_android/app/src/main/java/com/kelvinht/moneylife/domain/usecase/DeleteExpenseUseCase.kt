@@ -1,6 +1,7 @@
 package com.kelvinht.moneylife.domain.usecase
 
 import com.kelvinht.moneylife.core.util.DateUtils
+import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.domain.repository.DailyLimitProvider
 import com.kelvinht.moneylife.domain.repository.ExpenseRepository
 import com.kelvinht.moneylife.domain.repository.SavingsRepository
@@ -39,11 +40,16 @@ class DeleteExpenseUseCase(
             }
             repository.deleteExpenseById(id)
             if (DateUtils.isPast(expense.dateKey)) {
-                val spent = repository.getExpensesByDate(expense.dateKey).sumOf { it.amount }
                 val dailyLimit = dailyLimitProvider.forDate(expense.dateKey)
+                val budget =
+                    DailyBudget(
+                        dateKey = expense.dateKey,
+                        limit = dailyLimit,
+                        expenses = repository.getExpensesByDate(expense.dateKey),
+                    )
                 savingsRepository.saveDailySaving(
                     expense.dateKey,
-                    (dailyLimit - spent).coerceAtLeast(0L),
+                    budget.settledSavings,
                 )
             }
         }

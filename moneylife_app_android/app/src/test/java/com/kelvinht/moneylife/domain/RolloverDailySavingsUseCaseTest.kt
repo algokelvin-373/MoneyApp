@@ -41,6 +41,27 @@ class RolloverDailySavingsUseCaseTest {
         }
 
     @Test
+    fun rolloverAddsExplicitSavingsWithoutCountingItAsSpending() =
+        runBlocking {
+            val expenses =
+                FakeExpenseRepository(
+                    mapOf(
+                        "2026-10-11" to
+                            listOf(
+                                expense(40_000, "2026-10-11"),
+                                expense(20_000, "2026-10-11", ExpenseCategory.TABUNGAN),
+                            ),
+                    ),
+                )
+            val savings = FakeSavingsRepository(initialDate = "2026-10-11")
+            val useCase = RolloverDailySavingsUseCase(expenses, savings, FakeTransactionRunner())
+
+            useCase("2026-10-12", DAILY_LIMIT)
+
+            assertEquals(80_000L, savings.saved["2026-10-11"])
+        }
+
+    @Test
     fun overLimit_savesZero() =
         runBlocking {
             val expenses = FakeExpenseRepository(mapOf("2026-10-11" to listOf(expense(120_000, "2026-10-11"))))
@@ -187,8 +208,9 @@ class RolloverDailySavingsUseCaseTest {
     private fun expense(
         amount: Long,
         dateKey: String,
+        category: ExpenseCategory = ExpenseCategory.MAKAN,
     ) = Expense(
-        category = ExpenseCategory.MAKAN,
+        category = category,
         amount = amount,
         dateKey = dateKey,
         createdAt = 0L,

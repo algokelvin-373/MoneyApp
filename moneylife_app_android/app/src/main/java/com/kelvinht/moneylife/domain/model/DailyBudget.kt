@@ -1,17 +1,27 @@
 package com.kelvinht.moneylife.domain.model
 
 /**
- * Aggregated spending for one day together with the daily limit and all the
- * derived values the UI needs.
+ * Aggregated spending and explicit savings for one day with derived budget values.
  */
 data class DailyBudget(
     val dateKey: String,
     val limit: Long,
     val expenses: List<Expense>,
 ) {
-    val spent: Long = expenses.sumOf { it.amount }
+    /** Amount recorded as savings is not daily spending and does not consume budget. */
+    val saved: Long =
+        expenses.filter { it.category == ExpenseCategory.TABUNGAN }
+            .sumOf { it.amount }
+
+    val spent: Long =
+        expenses.asSequence()
+            .filter { it.category != ExpenseCategory.TABUNGAN }
+            .sumOf { it.amount }
 
     val remaining: Long = (limit - spent).coerceAtLeast(0L)
+
+    /** Savings settled for this day: unspent budget plus explicit savings entries. */
+    val settledSavings: Long = remaining + saved
 
     val overSpent: Long = (spent - limit).coerceAtLeast(0L)
 

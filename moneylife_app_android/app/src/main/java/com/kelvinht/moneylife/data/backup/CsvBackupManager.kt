@@ -127,9 +127,11 @@ class CsvBackupManager(
                                 ?.toLongOrNull()
                                 ?: defaultLimit
                         val dailySpent =
-                            expenses.asSequence()
-                                .filter { it.dateKey == dateKey }
-                                .sumOf { it.amount }
+                            DailyBudget(
+                                dateKey = dateKey,
+                                limit = dailyLimit,
+                                expenses = expenses.filter { it.dateKey == dateKey },
+                            ).spent
                         add(
                             listOf(
                                 "DAILY",
