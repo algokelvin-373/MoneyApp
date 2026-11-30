@@ -16,10 +16,11 @@ class AppPreferences(context: Context) {
     fun reminderSettings(): ReminderSettings =
         ReminderSettings(
             enabled = preferences.getBoolean(KEY_REMINDER_ENABLED, true),
-            time = LocalTime.of(
-                preferences.getInt(KEY_REMINDER_HOUR, 0).coerceIn(0, 23),
-                preferences.getInt(KEY_REMINDER_MINUTE, 0).coerceIn(0, 59),
-            ),
+            time =
+                LocalTime.of(
+                    preferences.getInt(KEY_REMINDER_HOUR, 0).coerceIn(0, 23),
+                    preferences.getInt(KEY_REMINDER_MINUTE, 0).coerceIn(0, 59),
+                ),
         )
 
     fun saveReminder(settings: ReminderSettings) {
