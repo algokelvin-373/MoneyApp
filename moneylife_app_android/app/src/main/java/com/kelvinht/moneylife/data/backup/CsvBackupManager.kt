@@ -16,6 +16,7 @@ import com.kelvinht.moneylife.data.local.entity.AppStateEntity
 import com.kelvinht.moneylife.data.local.entity.DailySavingEntity
 import com.kelvinht.moneylife.data.local.entity.ExpenseEntity
 import com.kelvinht.moneylife.domain.model.DailyBudget
+import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -127,11 +128,11 @@ class CsvBackupManager(
                                 ?.toLongOrNull()
                                 ?: defaultLimit
                         val dailySpent =
-                            DailyBudget(
-                                dateKey = dateKey,
-                                limit = dailyLimit,
-                                expenses = expenses.filter { it.dateKey == dateKey },
-                            ).spent
+                            expenses.asSequence()
+                                .filter {
+                                    it.dateKey == dateKey && it.category != ExpenseCategory.TABUNGAN.name
+                                }
+                                .sumOf { it.amount }
                         add(
                             listOf(
                                 "DAILY",
