@@ -64,6 +64,11 @@ class AddExpenseActivity : AppCompatActivity() {
                     binding.checkUangAmal,
                 ),
                 CategoryOption(
+                    ExpenseCategory.TABUNGAN,
+                    binding.categoryTabungan,
+                    binding.checkTabungan,
+                ),
+                CategoryOption(
                     ExpenseCategory.KEBUTUHAN_LAIN,
                     binding.categoryKebutuhanLain,
                     binding.checkKebutuhanLain,

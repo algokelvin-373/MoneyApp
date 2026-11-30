@@ -35,6 +35,25 @@ class HistoricalExpenseUseCaseTest {
         }
 
     @Test
+    fun pastTabunganIsAddedToSettledSavingsButExcludedFromSpending() =
+        runBlocking {
+            val transactionRunner = FakeTransactionRunner()
+            val expenses = MemoryExpenseRepository(transactionRunner)
+            val savings = MemorySavingsRepository(transactionRunner)
+            val add = AddExpenseUseCase(expenses, savings, transactionRunner, 100_000L)
+            val delete = DeleteExpenseUseCase(expenses, savings, transactionRunner, 100_000L)
+
+            val savingsId = add(ExpenseCategory.TABUNGAN, 20_000L, "Disimpan", "2020-01-01").getOrThrow()
+            assertEquals(120_000L, savings.saved["2020-01-01"])
+
+            add(ExpenseCategory.MAKAN, 30_000L, "Makan", "2020-01-01").getOrThrow()
+            assertEquals(90_000L, savings.saved["2020-01-01"])
+
+            delete(savingsId)
+            assertEquals(70_000L, savings.saved["2020-01-01"])
+        }
+
+    @Test
     fun pastExpenseUsesTheCurrentlySelectedLimit() =
         runBlocking {
             val transactionRunner = FakeTransactionRunner()

@@ -1,5 +1,6 @@
 package com.kelvinht.moneylife.domain
 
+import com.kelvinht.moneylife.core.util.DateUtils
 import com.kelvinht.moneylife.domain.model.Expense
 import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import com.kelvinht.moneylife.domain.usecase.GetMonthlyExpenseSummaryUseCase
@@ -29,6 +30,27 @@ class GetMonthlyExpenseSummaryUseCaseTest {
             assertEquals(0L, summary.categoryTotals[ExpenseCategory.JAJAN])
             assertEquals(mapOf("2026-11-01" to 10_000L, "2026-11-02" to 5_000L), summary.dailyTotals)
             assertEquals(7_000L, summary.totalSavings)
+        }
+
+    @Test
+    fun tabunganIsExcludedFromExpenseTotalsAndAddedToCurrentSavings() =
+        runBlocking {
+            val today = DateUtils.todayKey()
+            val month = today.substring(0, 7)
+            val expenses = FakeExpenseRepository()
+            expenses.seed(
+                expense(ExpenseCategory.MAKAN, 40_000L, today, 1L),
+                expense(ExpenseCategory.TABUNGAN, 20_000L, today, 2L),
+            )
+            val savings = FakeSavingsRepository()
+            savings.saveDailySaving("$month-01", 10_000L)
+
+            val summary = GetMonthlyExpenseSummaryUseCase(expenses, savings)(month)
+
+            assertEquals(40_000L, summary.totalExpenses)
+            assertEquals(40_000L, summary.dailyTotals[today])
+            assertEquals(20_000L, summary.categoryTotals[ExpenseCategory.TABUNGAN])
+            assertEquals(30_000L, summary.totalSavings)
         }
 
     private fun expense(

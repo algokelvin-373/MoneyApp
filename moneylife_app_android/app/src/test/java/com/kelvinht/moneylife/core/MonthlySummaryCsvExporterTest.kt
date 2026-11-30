@@ -28,5 +28,6 @@ class MonthlySummaryCsvExporterTest {
         assertTrue(csv.contains("\"PENGELUARAN_KATEGORI\",\"Makan\",\"15000\""))
         assertTrue(csv.contains("\"PENGELUARAN_KATEGORI\",\"Transport\",\"0\""))
         assertTrue(csv.contains("\"PENGELUARAN_KATEGORI\",\"Uang Amal\",\"0\""))
+        assertTrue(csv.contains("\"TABUNGAN_KATEGORI\",\"Tabungan\",\"0\""))
     }
 }

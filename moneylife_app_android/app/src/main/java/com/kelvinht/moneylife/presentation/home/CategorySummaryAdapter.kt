@@ -47,11 +47,13 @@ class CategorySummaryAdapter :
             binding.textCategoryIcon.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(context, style.colorRes))
             binding.textCategoryName.setText(style.labelRes)
-            binding.textCategoryAmount.text =
-                context.getString(
-                    R.string.category_spent_format,
-                    RupiahFormatter.format(item.spent),
-                )
+            val amountFormat =
+                if (item.category == ExpenseCategory.TABUNGAN) {
+                    R.string.category_saved_format
+                } else {
+                    R.string.category_spent_format
+                }
+            binding.textCategoryAmount.text = context.getString(amountFormat, RupiahFormatter.format(item.spent))
         }
     }
 
