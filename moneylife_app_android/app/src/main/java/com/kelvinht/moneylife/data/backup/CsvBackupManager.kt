@@ -30,6 +30,11 @@ class CsvBackupManager(
     private val expenseDao: ExpenseDao,
     private val savingsDao: SavingsDao,
 ) {
+    data class BackupInfo(
+        val lastModifiedMillis: Long,
+        val sizeBytes: Long,
+    )
+
     suspend fun hasLocalData(): Boolean =
         withContext(Dispatchers.IO) {
             val expenses = expenseDao.getAll()
@@ -43,7 +48,7 @@ class CsvBackupManager(
                 }
         }
 
-    suspend fun hasBackupFile(): Boolean =
+    suspend fun getBackupInfo(): BackupInfo? =
         withContext(Dispatchers.IO) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val resolver = context.contentResolver
@@ -51,20 +56,33 @@ class CsvBackupManager(
                     "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND ${MediaStore.MediaColumns.RELATIVE_PATH} = ?"
                 resolver.query(
                     MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                    arrayOf(MediaStore.MediaColumns._ID),
+                    arrayOf(MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.SIZE),
                     selection,
                     arrayOf(FILE_NAME, RELATIVE_PATH),
                     null,
-                )?.use { cursor -> cursor.moveToFirst() } ?: false
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        BackupInfo(
+                            lastModifiedMillis = cursor.getLong(0) * 1_000L,
+                            sizeBytes = cursor.getLong(1),
+                        )
+                    } else {
+                        null
+                    }
+                }
             } else {
                 val directory =
                     File(
                         Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
                         FOLDER_NAME,
                     )
-                File(directory, FILE_NAME).isFile
+                File(directory, FILE_NAME).takeIf(File::isFile)?.let { file ->
+                    BackupInfo(lastModifiedMillis = file.lastModified(), sizeBytes = file.length())
+                }
             }
         }
+
+    suspend fun hasBackupFile(): Boolean = getBackupInfo() != null
 
     suspend fun exportSnapshot(todayKey: String) =
         withContext(Dispatchers.IO) {
@@ -194,6 +212,9 @@ class CsvBackupManager(
         val expenses = mutableListOf<ExpenseEntity>()
         val savings = mutableMapOf<String, DailySavingEntity>()
         val states = mutableMapOf<String, AppStateEntity>()
+        val dailyRecords = mutableMapOf<String, Pair<Long, Long>>()
+        val expenseIds = mutableSetOf<Long>()
+        val stateRecordKeys = mutableSetOf<String>()
 
         records.drop(1).forEachIndexed { index, record ->
             if (record.all(String::isBlank)) return@forEachIndexed
@@ -202,18 +223,19 @@ class CsvBackupManager(
                 "EXPENSE" -> {
                     val dateKey = record[1]
                     LocalDate.parse(dateKey)
+                    val expenseId =
+                        record[2].toLongOrNull()?.takeIf { it > 0L }
+                            ?: throw IllegalArgumentException("ID pengeluaran tidak valid pada baris ${index + 2}")
+                    require(expenseIds.add(expenseId)) { "ID pengeluaran duplikat pada baris ${index + 2}" }
+                    val category = record[3].takeIf(String::isNotBlank)
+                        ?: throw IllegalArgumentException("Kategori kosong pada baris ${index + 2}")
+                    require(runCatching { ExpenseCategory.valueOf(category) }.isSuccess) {
+                        "Kategori tidak dikenal pada baris ${index + 2}"
+                    }
                     expenses +=
                         ExpenseEntity(
-                            id =
-                                record[2].toLongOrNull()?.takeIf { it > 0L }
-                                    ?: throw IllegalArgumentException(
-                                        "ID pengeluaran tidak valid pada baris ${index + 2}",
-                                    ),
-                            category =
-                                record[3].takeIf(String::isNotBlank)
-                                    ?: throw IllegalArgumentException(
-                                        "Kategori kosong pada baris ${index + 2}",
-                                    ),
+                            id = expenseId,
+                            category = category,
                             amount =
                                 record[4].toLongOrNull()?.takeIf { it > 0L }
                                     ?: throw IllegalArgumentException(
@@ -222,7 +244,7 @@ class CsvBackupManager(
                             note = record[5],
                             dateKey = dateKey,
                             createdAt =
-                                record[6].toLongOrNull()
+                                record[6].toLongOrNull()?.takeIf { it >= 0L }
                                     ?: throw IllegalArgumentException(
                                         "Waktu pengeluaran tidak valid pada baris ${index + 2}",
                                     ),
@@ -237,11 +259,27 @@ class CsvBackupManager(
                             ?: throw IllegalArgumentException(
                                 "Limit harian tidak valid pada baris ${index + 2}",
                             )
+                    val totalSpent =
+                        record[8].toLongOrNull()?.takeIf { it >= 0L }
+                            ?: throw IllegalArgumentException("Total pengeluaran tidak valid pada baris ${index + 2}")
+                    val remaining =
+                        record[9].toLongOrNull()?.takeIf { it >= 0L }
+                            ?: throw IllegalArgumentException("Sisa limit tidak valid pada baris ${index + 2}")
+                    require(dailyRecords.put(dateKey, limit to totalSpent) == null) {
+                        "Ringkasan harian duplikat pada baris ${index + 2}"
+                    }
+                    require(remaining == (limit - totalSpent).coerceAtLeast(0L)) {
+                        "Sisa limit tidak sesuai pada baris ${index + 2}"
+                    }
                     val key = "$DAILY_LIMIT_PREFIX$dateKey"
                     states[key] = AppStateEntity(key, limit.toString())
-                    record[10].toLongOrNull()?.let { amount ->
-                        require(amount >= 0L) { "Tabungan tidak valid pada baris ${index + 2}" }
-                        savings[dateKey] = DailySavingEntity(dateKey, amount)
+                    val savingsAmount =
+                        record[10].takeIf(String::isNotBlank)?.toLongOrNull()
+                    require(record[10].isBlank() || savingsAmount != null && savingsAmount >= 0L) {
+                        "Tabungan tidak valid pada baris ${index + 2}"
+                    }
+                    if (savingsAmount != null) {
+                        savings[dateKey] = DailySavingEntity(dateKey, savingsAmount)
                     }
                 }
 
@@ -266,6 +304,13 @@ class CsvBackupManager(
 
                         else -> throw IllegalArgumentException("State CSV tidak dikenal pada baris ${index + 2}")
                     }
+                    require(stateRecordKeys.add(key)) {
+                        "State duplikat pada baris ${index + 2}"
+                    }
+                    val currentState = states[key]
+                    require(currentState == null || currentState.value == record[12]) {
+                        "Limit harian tidak konsisten pada baris ${index + 2}"
+                    }
                     states[key] = AppStateEntity(key, record[12])
                 }
 
@@ -274,6 +319,13 @@ class CsvBackupManager(
         }
         require(expenses.isNotEmpty() || savings.isNotEmpty() || states.isNotEmpty()) {
             "File CSV tidak berisi data MoneyLife"
+        }
+        dailyRecords.forEach { (dateKey, summary) ->
+            val actualSpent =
+                expenses.asSequence()
+                    .filter { it.dateKey == dateKey && it.category != ExpenseCategory.TABUNGAN.name }
+                    .sumOf { it.amount }
+            require(summary.second == actualSpent) { "Total pengeluaran tidak sesuai untuk $dateKey" }
         }
 
         database.withTransaction {

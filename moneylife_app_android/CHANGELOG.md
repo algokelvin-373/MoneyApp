@@ -33,6 +33,9 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Changed
 
+- Status backup di Settings menampilkan waktu dan ukuran file terakhir.
+- Pemulihan CSV memeriksa kategori, duplikasi, dan kecocokan ringkasan harian
+  sebelum menulis ke database.
 - Ringkasan kategori populer ditampilkan sebagai daftar ringkas dengan jarak
   antar-item 2dp.
 - Perhitungan tabungan dan rollover memakai batas harian tanggal masing-masing,

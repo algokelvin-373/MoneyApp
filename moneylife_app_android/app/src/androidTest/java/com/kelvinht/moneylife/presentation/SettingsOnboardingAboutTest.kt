@@ -70,6 +70,13 @@ class SettingsOnboardingAboutTest {
     }
 
     @Test
+    fun settingsDisplaysLastBackupStatus() {
+        ActivityScenario.launch(SettingsActivity::class.java).use {
+            onView(withId(R.id.textBackupStatus)).perform(scrollTo()).check(matches(isDisplayed()))
+        }
+    }
+
+    @Test
     fun settingsOpensAboutAndDisplaysBuildVersion() {
         ActivityScenario.launch(SettingsActivity::class.java).use {
             onView(withId(R.id.buttonAbout)).perform(scrollTo(), click())
