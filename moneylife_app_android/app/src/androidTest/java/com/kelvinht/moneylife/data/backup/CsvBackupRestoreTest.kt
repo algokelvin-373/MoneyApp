@@ -35,38 +35,41 @@ class CsvBackupRestoreTest {
     }
 
     @Test
-    fun restore_validBackup_restoresExpensesAndBudgetState() = runBlocking {
-        inputFile.writeText(validBackup())
+    fun restore_validBackup_restoresExpensesAndBudgetState() =
+        runBlocking {
+            inputFile.writeText(validBackup())
 
-        val restoredCount = manager.restore(Uri.fromFile(inputFile))
+            val restoredCount = manager.restore(Uri.fromFile(inputFile))
 
-        assertEquals(1, restoredCount)
-        assertEquals(1, database.expenseDao().getAll().size)
-        assertEquals("100000", database.savingsDao().getState("daily_limit"))
-        assertEquals("100000", database.savingsDao().getState("daily_limit_2026-11-30"))
-    }
-
-    @Test
-    fun restore_inconsistentDailySummary_rejectsWholeFile() = runBlocking {
-        inputFile.writeText(validBackup().replace(",5000,95000,", ",5000,90000,"))
-
-        val failure = runCatching { manager.restore(Uri.fromFile(inputFile)) }.exceptionOrNull()
-
-        assertTrue(failure is IllegalArgumentException)
-        assertTrue(database.expenseDao().getAll().isEmpty())
-        assertTrue(database.savingsDao().getAllStates().isEmpty())
-    }
+            assertEquals(1, restoredCount)
+            assertEquals(1, database.expenseDao().getAll().size)
+            assertEquals("100000", database.savingsDao().getState("daily_limit"))
+            assertEquals("100000", database.savingsDao().getState("daily_limit_2026-11-30"))
+        }
 
     @Test
-    fun restore_dailyTotalThatDoesNotMatchExpenses_rejectsWholeFile() = runBlocking {
-        inputFile.writeText(validBackup().replace("MAKAN,5000", "MAKAN,6000"))
+    fun restore_inconsistentDailySummary_rejectsWholeFile() =
+        runBlocking {
+            inputFile.writeText(validBackup().replace(",5000,95000,", ",5000,90000,"))
 
-        val failure = runCatching { manager.restore(Uri.fromFile(inputFile)) }.exceptionOrNull()
+            val failure = runCatching { manager.restore(Uri.fromFile(inputFile)) }.exceptionOrNull()
 
-        assertTrue(failure is IllegalArgumentException)
-        assertTrue(database.expenseDao().getAll().isEmpty())
-        assertTrue(database.savingsDao().getAllStates().isEmpty())
-    }
+            assertTrue(failure is IllegalArgumentException)
+            assertTrue(database.expenseDao().getAll().isEmpty())
+            assertTrue(database.savingsDao().getAllStates().isEmpty())
+        }
+
+    @Test
+    fun restore_dailyTotalThatDoesNotMatchExpenses_rejectsWholeFile() =
+        runBlocking {
+            inputFile.writeText(validBackup().replace("MAKAN,5000", "MAKAN,6000"))
+
+            val failure = runCatching { manager.restore(Uri.fromFile(inputFile)) }.exceptionOrNull()
+
+            assertTrue(failure is IllegalArgumentException)
+            assertTrue(database.expenseDao().getAll().isEmpty())
+            assertTrue(database.savingsDao().getAllStates().isEmpty())
+        }
 
     private fun clearData() {
         val sqlite = database.openHelper.writableDatabase
