@@ -146,4 +146,44 @@
     <string name="error_save_failed">Gagal menyimpan pengeluaran</string>
     <string name="error_expense_not_found">Pengeluaran tidak ditemukan. Kembali dan pilih transaksi lagi.</string>
     <string name="error_load_expense_failed">Gagal memuat rincian pengeluaran</string>
+    <!-- Settings, onboarding, and about -->
+    <string name="settings_symbol" translatable="false">⚙</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_budget_title">Batas Pengeluaran Harian</string>
+    <string name="settings_budget_body">Batas baru berlaku mulai hari ini. Batas tanggal sebelumnya tetap tersimpan.</string>
+    <string name="settings_limit_saved">Batas harian berhasil disimpan.</string>
+    <string name="settings_operation_failed">Operasi gagal. Silakan coba lagi.</string>
+    <string name="settings_reminder_title">Notifikasi</string>
+    <string name="settings_reminder_enabled">Aktifkan ringkasan pengeluaran</string>
+    <string name="settings_reminder_time">Waktu notifikasi</string>
+    <string name="settings_reminder_time_format">Waktu notifikasi: %1$s</string>
+    <string name="settings_reminder_body">Waktu bersifat perkiraan dan dapat tertunda oleh pengaturan baterai. Pukul 00:00 menampilkan ringkasan hari sebelumnya.</string>
+    <string name="settings_notification_permission">Izinkan notifikasi melalui pengaturan Android agar ringkasan dapat ditampilkan.</string>
+    <string name="settings_data_title">Data dan Privasi</string>
+    <string name="settings_backup">Backup Data CSV</string>
+    <string name="settings_restore">Pulihkan Data CSV</string>
+    <string name="settings_backup_body">Backup CSV disimpan di Downloads/MoneyLife. Simpan file secara aman karena berisi data finansial.</string>
+    <string name="settings_backup_saved">Backup CSV berhasil disimpan.</string>
+    <string name="settings_backup_empty">Belum ada data untuk dicadangkan.</string>
+    <string name="settings_restore_warning">Pemulihan hanya tersedia jika belum ada transaksi, tabungan, atau pengaturan budget khusus. Pilih backup MoneyLife yang tepercaya.</string>
+    <string name="settings_restore_not_empty">Data lokal sudah tersedia. Pemulihan dibatasi untuk mencegah konflik data.</string>
+    <string name="onboarding_title">Selamat datang di MoneyLife</string>
+    <string name="onboarding_intro">Catat pengeluaran harian, kendalikan budget, dan bangun kebiasaan menabung secara offline.</string>
+    <string name="onboarding_budget_title">Atur budget harian</string>
+    <string name="onboarding_budget_body">Masukkan batas harian dalam rupiah, atau kosongkan untuk mempertahankan batas yang tersedia. Default Rp 100.000.</string>
+    <string name="onboarding_limit_hint">Budget awal (opsional)</string>
+    <string name="onboarding_savings_title">Bangun tabungan</string>
+    <string name="onboarding_savings_body">Sisa budget hari yang telah berlalu dihitung sebagai tabungan. Anda juga dapat mencatat Tabungan langsung tanpa menambah pengeluaran.</string>
+    <string name="onboarding_start">Mulai</string>
+    <string name="onboarding_restore_first">Backup ditemukan. Kosongkan budget awal dan pulihkan data terlebih dahulu.</string>
+    <string name="about_title">Tentang MoneyLife</string>
+    <string name="about_version_label">Versi</string>
+    <string name="about_version_format">Versi %1$s</string>
+    <string name="about_description">Aplikasi pencatatan pengeluaran harian dan pengelolaan budget. Data disimpan lokal tanpa akun.</string>
+    <string name="about_developer">Dikembangkan oleh algokelvin</string>
+    <string name="about_project">Website Project</string>
+    <string name="about_feedback">Feedback dan Laporan Bug</string>
+    <string name="about_no_browser">Tidak ada aplikasi untuk membuka tautan.</string>
+    <string name="about_project_url" translatable="false">https://github.com/algokelvin-373/MoneyApp</string>
+    <string name="about_feedback_url" translatable="false">https://github.com/algokelvin-373/MoneyApp/issues</string>
 </resources>

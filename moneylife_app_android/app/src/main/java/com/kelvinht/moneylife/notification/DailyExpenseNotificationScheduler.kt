@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import com.kelvinht.moneylife.core.util.DateUtils
+import com.kelvinht.moneylife.data.preferences.AppPreferences
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -14,15 +15,16 @@ object DailyExpenseNotificationScheduler {
     const val EXTRA_DATE_KEY = "com.kelvinht.moneylife.extra.DAILY_EXPENSE_DATE_KEY"
 
     fun scheduleNext(context: Context) {
-        val now = LocalDateTime.now()
-        val dateKey = DateUtils.dateKey(now.toLocalDate())
-        val triggerAt =
-            now.toLocalDate()
-                .plusDays(1)
-                .atStartOfDay(ZoneId.systemDefault())
-                .toInstant()
-                .toEpochMilli()
+        val settings = AppPreferences(context).reminderSettings()
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        if (!settings.enabled) {
+            alarmManager.cancel(notificationPendingIntent(context, dateKeyForYesterday()))
+            return
+        }
+
+        val next = settings.nextTrigger(LocalDateTime.now())
+        val dateKey = DateUtils.dateKey(settings.summaryDate(next))
+        val triggerAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val pendingIntent = notificationPendingIntent(context, dateKey)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

@@ -35,7 +35,7 @@ import com.kelvinht.moneylife.databinding.ActivityMainBinding
 import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import com.kelvinht.moneylife.presentation.addedit.AddExpenseActivity
-import com.kelvinht.moneylife.presentation.privacy.PrivacyPolicyActivity
+import com.kelvinht.moneylife.presentation.settings.SettingsActivity
 import com.kelvinht.moneylife.presentation.summary.MonthlySummaryActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -142,6 +142,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestNotificationPermissionIfNeeded() {
+        if (!(application as MoneyLifeApplication).container.preferences.reminderSettings().enabled) return
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
@@ -181,8 +182,8 @@ class MainActivity : AppCompatActivity() {
             viewModel.selectDailyLimit(DailyBudget.DAILY_LIMIT_200K)
         }
         binding.buttonLimitCustom.setOnClickListener { showCustomLimitDialog() }
-        binding.buttonPrivacy.setOnClickListener {
-            startActivity(Intent(this, PrivacyPolicyActivity::class.java))
+        binding.buttonSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
         binding.buttonMonthlySummary.setOnClickListener {
             startActivity(Intent(this, MonthlySummaryActivity::class.java))
