@@ -33,6 +33,12 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Changed
 
+- Menambahkan aturan eksplisit agar database dan preferensi MoneyLife tidak ikut
+  backup cloud maupun transfer perangkat, serta memperluas perlindungan file
+  credential lokal.
+- Kebijakan privasi di aplikasi, situs publik, dan dokumen internal kini
+  menjelaskan snapshot CSV lokal, sifat file CSV tanpa enkripsi, retensi file,
+  dan hasil audit credential.
 - Status backup di Settings menampilkan waktu dan ukuran file terakhir.
 - Pemulihan CSV memeriksa kategori, duplikasi, dan kecocokan ringkasan harian
   sebelum menulis ke database.

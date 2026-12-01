@@ -1,6 +1,6 @@
 # Kebijakan Privasi MoneyLife
 
-Terakhir diperbarui: 19 November 2026
+Terakhir diperbarui: 1 Desember 2026
 
 Versi publik: <https://algokelvin-373.github.io/MoneyApp/>
 
@@ -9,27 +9,38 @@ MoneyLife dengan package `com.kelvinht.moneylife`.
 
 ## Data yang diproses
 
-MoneyLife memproses catatan pengeluaran, nominal, kategori, tanggal, catatan
-opsional, dan saldo tabungan yang Anda masukkan. Seluruh data tersebut disimpan
-hanya di database lokal pada perangkat Anda.
+MoneyLife memproses catatan transaksi, nominal, kategori, tanggal, catatan
+opsional, batas pengeluaran harian, saldo tabungan, dan pengaturan notifikasi
+yang Anda masukkan. Data aplikasi disimpan di ruang privat aplikasi pada
+perangkat Anda.
 
 ## Pengumpulan dan pembagian data
 
-MoneyLife tidak membuat akun, tidak memiliki izin internet, tidak memakai iklan
-atau analitik, serta tidak mengirim, mengumpulkan, menjual, atau membagikan data
-Anda kepada pengembang maupun pihak ketiga.
+MoneyLife tidak membuat akun, tidak meminta izin internet, tidak memakai iklan
+atau analitik, serta tidak mengirim data ke pengembang maupun pihak ketiga.
 
 ## Penyimpanan dan penghapusan
 
-Data disimpan sampai Anda menghapus transaksi atau menghapus instalasi aplikasi.
-Menghapus instalasi akan menghapus seluruh data MoneyLife. Backup otomatis
-dinonaktifkan, sehingga data tidak dipulihkan otomatis setelah aplikasi dihapus.
+Data lokal disimpan sampai Anda menghapus transaksi, menghapus penyimpanan
+aplikasi, atau menghapus instalasi MoneyLife. File CSV di Downloads dikelola
+terpisah dan tidak ikut terhapus saat aplikasi dihapus.
+
+## Backup CSV
+
+Jika data tersedia, MoneyLife membuat atau memperbarui snapshot CSV di
+`Downloads/MoneyLife` saat layar utama diperbarui. Anda juga dapat mengekspor
+data dari Pengaturan. File `MoneyLife_Backup.csv` berisi data finansial dalam
+teks biasa tanpa enkripsi atau kata sandi. File dapat dibuka oleh aplikasi yang
+memiliki akses ke file pada perangkat dan dapat tetap ada setelah MoneyLife
+dihapus. Simpan file dengan aman dan hapus secara manual jika tidak diperlukan.
 
 ## Keamanan
 
-Data dilindungi oleh sandbox aplikasi Android. Jaga keamanan perangkat, PIN, dan
-akun sistem operasi Anda. MoneyLife tidak menyediakan sinkronisasi cloud atau
-pemulihan data pada versi ini.
+Data aplikasi berada dalam sandbox Android. Database dan preferensi MoneyLife
+dikecualikan dari backup otomatis Android dan transfer perangkat. MoneyLife
+tidak mengenkripsi database maupun CSV dengan lapisan enkripsi tambahan. Jaga
+keamanan perangkat dengan kunci layar dan jangan membagikan file backup kepada
+orang lain.
 
 ## Anak-anak
 

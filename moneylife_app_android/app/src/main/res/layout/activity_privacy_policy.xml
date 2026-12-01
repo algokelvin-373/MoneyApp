@@ -70,6 +70,9 @@
             <TextView style="@style/PrivacySectionTitle" android:text="@string/privacy_retention_title" />
             <TextView style="@style/PrivacyBodyText" android:text="@string/privacy_retention_body" />
 
+            <TextView style="@style/PrivacySectionTitle" android:text="@string/privacy_backup_title" />
+            <TextView style="@style/PrivacyBodyText" android:text="@string/privacy_backup_body" />
+
             <TextView style="@style/PrivacySectionTitle" android:text="@string/privacy_security_title" />
             <TextView style="@style/PrivacyBodyText" android:text="@string/privacy_security_body" />
 
