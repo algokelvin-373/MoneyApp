@@ -62,6 +62,7 @@ class SettingsOnboardingAboutTest {
         ActivityScenario.launch(SettingsActivity::class.java).use { scenario ->
             onView(withId(R.id.buttonReminderTime)).perform(scrollTo())
                 .check(matches(withText(context.getString(R.string.settings_reminder_time_format, "19:15"))))
+            onView(withId(R.id.buttonAbout)).perform(scrollTo())
             onView(withId(R.id.switchReminder)).perform(scrollTo(), click())
             assertFalse(preferences.reminderSettings().enabled)
             scenario.recreate()
