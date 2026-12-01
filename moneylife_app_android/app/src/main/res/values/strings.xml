@@ -165,6 +165,8 @@
     <string name="settings_backup_body">Backup CSV disimpan di Downloads/MoneyLife. Simpan file secara aman karena berisi data finansial.</string>
     <string name="settings_backup_saved">Backup CSV berhasil disimpan.</string>
     <string name="settings_backup_empty">Belum ada data untuk dicadangkan.</string>
+    <string name="settings_backup_not_found">Backup terakhir: belum ada.</string>
+    <string name="settings_backup_last_saved">Backup terakhir: %1$s · %2$s</string>
     <string name="settings_restore_warning">Pemulihan hanya tersedia jika belum ada transaksi, tabungan, atau pengaturan budget khusus. Pilih backup MoneyLife yang tepercaya.</string>
     <string name="settings_restore_not_empty">Data lokal sudah tersedia. Pemulihan dibatasi untuk mencegah konflik data.</string>
     <string name="onboarding_title">Selamat datang di MoneyLife</string>

@@ -129,6 +129,16 @@
             android:minHeight="48dp"
             android:text="@string/settings_restore" />
 
+        <TextView
+            android:id="@+id/textBackupStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/settings_backup_not_found"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonPrivacy"
             android:layout_width="match_parent"

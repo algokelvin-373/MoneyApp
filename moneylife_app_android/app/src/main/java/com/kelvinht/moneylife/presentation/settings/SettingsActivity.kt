@@ -21,7 +21,9 @@ import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.notification.DailyExpenseNotificationScheduler
 import com.kelvinht.moneylife.presentation.privacy.PrivacyPolicyActivity
 import kotlinx.coroutines.launch
+import java.text.DateFormat
 import java.time.LocalTime
+import java.util.Date
 
 class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
@@ -79,6 +81,11 @@ class SettingsActivity : AppCompatActivity() {
         binding.buttonAbout.setOnClickListener {
             startActivity(Intent(this, AboutActivity::class.java))
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        refreshBackupStatus()
     }
 
     private fun saveLimit() {
@@ -145,7 +152,28 @@ class SettingsActivity : AppCompatActivity() {
                 showMessage(R.string.settings_operation_failed)
             } finally {
                 binding.buttonBackup.isEnabled = true
+                refreshBackupStatus()
             }
+        }
+    }
+
+    private fun refreshBackupStatus() {
+        lifecycleScope.launch {
+            val backupInfo = runCatching { container.csvBackupManager.getBackupInfo() }.getOrNull()
+            binding.textBackupStatus.text =
+                if (backupInfo == null) {
+                    getString(R.string.settings_backup_not_found)
+                } else {
+                    val lastModified =
+                        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                            .format(Date(backupInfo.lastModifiedMillis))
+                    val size =
+                        android.text.format.Formatter.formatShortFileSize(
+                            this@SettingsActivity,
+                            backupInfo.sizeBytes,
+                        )
+                    getString(R.string.settings_backup_last_saved, lastModified, size)
+                }
         }
     }
 
