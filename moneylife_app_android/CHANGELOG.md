@@ -12,6 +12,8 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Added
 
+- ML-004: onboarding tiga langkah dengan navigasi kembali, pilihan lewati, pemulihan backup sebelum mengatur budget, dan pemulihan draft saat rotasi layar.
+
 - Onboarding satu kali dengan pengaturan budget awal opsional.
 - Pengaturan budget harian, waktu dan status notifikasi, backup/restore CSV, dan privasi.
 - Halaman Tentang MoneyLife dengan versi build, tautan project, dan feedback.
