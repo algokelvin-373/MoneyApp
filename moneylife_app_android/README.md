@@ -193,7 +193,10 @@ otomatis.
 - Checklist rilis: `docs/RELEASE_CHECKLIST_v1.0.0.md`
 
 Halaman publik hanya memuat privacy policy; dokumen internal dan source code
-tidak ikut dipublikasikan.
+tidak ikut dipublikasikan. Policy menjelaskan bahwa snapshot CSV di
+`Downloads/MoneyLife` adalah file teks biasa, sedangkan database dan preferensi
+aplikasi dikecualikan dari backup otomatis Android. Lihat juga
+`docs/SECURITY_PRIVACY_AUDIT.md`.
 
 ## Catatan
 

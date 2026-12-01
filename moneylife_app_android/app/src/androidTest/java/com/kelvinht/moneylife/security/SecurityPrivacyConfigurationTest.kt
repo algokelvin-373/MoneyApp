@@ -1,0 +1,99 @@
+package com.kelvinht.moneylife.security
+
+import android.Manifest
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.kelvinht.moneylife.R
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.xmlpull.v1.XmlPullParser
+
+@RunWith(AndroidJUnit4::class)
+class SecurityPrivacyConfigurationTest {
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Test
+    fun financialDataIsExcludedFromEverySupportedSystemBackupRoute() {
+        val applicationInfo = context.packageManager.getApplicationInfo(context.packageName, 0)
+        val excludedDomains =
+            setOf(
+                "root",
+                "file",
+                "database",
+                "sharedpref",
+                "external",
+                "device_root",
+                "device_file",
+                "device_database",
+                "device_sharedpref",
+            )
+
+        assertFalse(applicationInfo.flags and ApplicationInfo.FLAG_ALLOW_BACKUP != 0)
+        assertEquals(
+            excludedDomains,
+            readExcludedDomains(R.xml.backup_rules)["full-backup-content"],
+        )
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val dataExtractionRules = readExcludedDomains(R.xml.data_extraction_rules)
+            assertEquals(excludedDomains, dataExtractionRules["cloud-backup"])
+            assertEquals(excludedDomains, dataExtractionRules["device-transfer"])
+        }
+    }
+
+    @Test
+    fun appDoesNotRequestInternetPermission() {
+        @Suppress("DEPRECATION")
+        val requestedPermissions =
+            context.packageManager
+                .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+                .requestedPermissions
+                .orEmpty()
+
+        assertFalse(Manifest.permission.INTERNET in requestedPermissions)
+    }
+
+    @Test
+    fun privacyPolicyIncludesCsvBackupDisclosure() {
+        val disclosure = context.getString(R.string.privacy_backup_body)
+
+        assertTrue(disclosure.contains("teks biasa tanpa enkripsi atau kata sandi"))
+        assertTrue(disclosure.contains("tetap ada setelah aplikasi dihapus"))
+    }
+
+    private fun readExcludedDomains(resourceId: Int): Map<String, Set<String>> {
+        val parser = context.resources.getXml(resourceId)
+        val scopes = setOf("full-backup-content", "cloud-backup", "device-transfer")
+        val excludedDomains = mutableMapOf<String, MutableSet<String>>()
+        var currentScope: String? = null
+
+        try {
+            while (parser.next() != XmlPullParser.END_DOCUMENT) {
+                when (parser.eventType) {
+                    XmlPullParser.START_TAG -> {
+                        if (parser.name in scopes) currentScope = parser.name
+                        if (parser.name == "exclude" && currentScope != null) {
+                            parser.getAttributeValue(null, "domain")?.let { domain ->
+                                excludedDomains.getOrPut(currentScope!!) { mutableSetOf() }.add(domain)
+                            }
+                        }
+                    }
+
+                    XmlPullParser.END_TAG -> {
+                        if (parser.name == currentScope) currentScope = null
+                    }
+                }
+            }
+        } finally {
+            parser.close()
+        }
+
+        return excludedDomains.mapValues { (_, domains) -> domains.toSet() }
+    }
+}

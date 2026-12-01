@@ -9,8 +9,8 @@ data. Jika perilaku data berubah, dokumen ini wajib diperbarui sebelum rilis.
 ## Ringkasan jawaban
 
 - Apakah aplikasi mengumpulkan atau membagikan jenis data pengguna yang wajib
-  dideklarasikan? **Tidak.** Data finansial hanya diproses dan disimpan lokal;
-  tidak pernah ditransmisikan keluar perangkat.
+  dideklarasikan? **Tidak.** Data finansial diproses lokal. Snapshot backup CSV
+  disimpan di Downloads pada perangkat dan tidak dikirim keluar perangkat.
 - Apakah data dibagikan kepada pihak ketiga? **Tidak.**
 - Apakah aplikasi memiliki akun pengguna? **Tidak.**
 - Apakah pengguna dapat meminta penghapusan data? **Tidak relevan untuk server**
@@ -30,10 +30,18 @@ data. Jika perilaku data berubah, dokumen ini wajib diperbarui sebelum rilis.
 
 - Manifest tidak mendeklarasikan `android.permission.INTERNET` maupun permission
   berbahaya.
-- Data disimpan melalui Room di sandbox aplikasi.
-- `android:allowBackup="false"` mencegah backup otomatis data finansial.
+- Data transaksi disimpan melalui Room di sandbox aplikasi.
+- `android:allowBackup="false"`, `fullBackupContent`, dan
+  `dataExtractionRules` mengecualikan data aplikasi dari backup cloud dan
+  transfer perangkat Android.
+- MoneyLife membuat atau memperbarui CSV lokal pada `Downloads/MoneyLife` saat
+  layar utama diperbarui jika data tersedia; pengguna juga dapat mengekspor
+  dari Pengaturan. CSV berisi teks biasa tanpa enkripsi atau kata sandi dan
+  dapat bertahan setelah aplikasi dihapus.
 - Tidak ada SDK analytics, ads, crash reporting, authentication, atau cloud.
-- Privacy policy tersedia penuh di dalam aplikasi dan di `PRIVACY_POLICY.md`.
+- Credential audit ML-003 tercatat di `docs/SECURITY_PRIVACY_AUDIT.md`.
+- Privacy policy tersedia di dalam aplikasi, `PRIVACY_POLICY.md`, dan halaman
+  publik `docs/privacy-policy/index.html`.
 
 ## URL privacy policy (publik)
 
