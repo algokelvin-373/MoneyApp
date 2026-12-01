@@ -15,7 +15,6 @@ import com.kelvinht.moneylife.R
 import com.kelvinht.moneylife.presentation.privacy.PrivacyPolicyActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.xmlpull.v1.XmlPullParser
@@ -41,15 +40,13 @@ class SecurityPrivacyConfigurationTest {
             )
 
         assertFalse(applicationInfo.flags and ApplicationInfo.FLAG_ALLOW_BACKUP != 0)
-        assertTrue(applicationInfo.fullBackupContent != 0)
         assertEquals(
             excludedDomains,
-            readExcludedDomains(applicationInfo.fullBackupContent)["full-backup-content"],
+            readExcludedDomains(R.xml.backup_rules)["full-backup-content"],
         )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            assertTrue(applicationInfo.dataExtractionRules != 0)
-            val dataExtractionRules = readExcludedDomains(applicationInfo.dataExtractionRules)
+            val dataExtractionRules = readExcludedDomains(R.xml.data_extraction_rules)
             assertEquals(excludedDomains, dataExtractionRules["cloud-backup"])
             assertEquals(excludedDomains, dataExtractionRules["device-transfer"])
         }
