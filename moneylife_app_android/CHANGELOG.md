@@ -46,6 +46,8 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Removed
 
+- Drawable assets with no code or layout references were removed, and adaptive
+  launcher icon resources now match the app's minimum supported Android version.
 - Field **Tanggal Transaksi** pada halaman Catat Pengeluaran. Tanggal transaksi
   kini mengikuti hari yang dipilih di Home saat tombol Catat Pengeluaran
   ditekan dan tidak dapat diubah lagi dari form.
