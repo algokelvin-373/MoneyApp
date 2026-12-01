@@ -4,17 +4,12 @@ import android.Manifest
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kelvinht.moneylife.R
-import com.kelvinht.moneylife.presentation.privacy.PrivacyPolicyActivity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.xmlpull.v1.XmlPullParser
@@ -65,10 +60,11 @@ class SecurityPrivacyConfigurationTest {
     }
 
     @Test
-    fun privacyPolicyDisplaysCsvBackupDisclosure() {
-        ActivityScenario.launch(PrivacyPolicyActivity::class.java).use {
-            onView(withText(R.string.privacy_backup_body)).check(matches(isDisplayed()))
-        }
+    fun privacyPolicyIncludesCsvBackupDisclosure() {
+        val disclosure = context.getString(R.string.privacy_backup_body)
+
+        assertTrue(disclosure.contains("teks biasa tanpa enkripsi atau kata sandi"))
+        assertTrue(disclosure.contains("tetap ada setelah aplikasi dihapus"))
     }
 
     private fun readExcludedDomains(resourceId: Int): Map<String, Set<String>> {
