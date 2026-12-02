@@ -4,40 +4,37 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi mengikuti
 [Semantic Versioning](https://semver.org/lang/id/).
 
-> Status: **release candidate `1.0.0`** disiapkan 21 November 2026. Tanggal final
-> mengikuti tag setelah R7/R8/R10 selesai. Lihat
-> `docs/RELEASE_CHECKLIST_v1.0.0.md`.
+> Status: **1.0.0 belum dirilis**. RC historis 21 November 2026 bukan build
+> final setelah penambahan fitur. Bukti RC lama dipertahankan di
+> [release checklist](docs/RELEASE_CHECKLIST_v1.0.0.md). Tanggal versi final
+> ditetapkan saat tag rilis.
 
-## [1.0.0] - 2026-11-21 (release candidate)
+## [Unreleased] — Target 1.0.0
 
 ### Added
 
-- ML-007: peningkatan UI/UX dan aksesibilitas untuk touch target, layout yang menyesuaikan ukuran teks, kontras budget, status pilihan, dan deskripsi grafik bulanan.
-
-- ML-006: halaman riwayat transaksi dengan pencarian catatan, filter kategori dan rentang tanggal inklusif, serta hasil terbaru lebih dahulu.
-
-- ML-005: pilihan preset/custom budget, status izin notifikasi Android, konfirmasi backup, refresh status backup, dan penguncian operasi data yang sedang berjalan.
-
-- ML-004: onboarding tiga langkah dengan navigasi kembali, pilihan lewati, pemulihan backup sebelum mengatur budget, dan pemulihan draft saat rotasi layar.
-
-- Onboarding satu kali dengan pengaturan budget awal opsional.
-- Pengaturan budget harian, waktu dan status notifikasi, backup/restore CSV, dan privasi.
-- Halaman Tentang MoneyLife dengan versi build, tautan project, dan feedback.
-
-- Aplikasi pencatatan pengeluaran harian untuk kategori Makan, Transport, dan
-  Jajan, serta kategori Kebutuhan lain, Kebutuhan orang tua, dan Top Up Coins
-  TikTok.
-- Pilihan batas harian **Rp 50.000** atau **Rp 100.000**.
-- Penyimpanan snapshot batas harian per tanggal; tanggal lampau terkunci pada
-  batas yang berlaku saat hari itu berjalan.
-- Ringkasan pengeluaran, progress batas harian, dan riwayat per tanggal.
-- Rollover sisa batas harian menjadi saldo tabungan bulanan.
-- Penyimpanan lokal dengan Room dan dukungan migrasi database.
-- Privacy policy publik dan deklarasi Data Safety.
-- Build variant `staging` dengan application ID
-  `com.kelvinht.moneylife.staging`, label **MoneyLife Staging**, dan konfigurasi
-  R8 yang mengikuti release.
-- Verifikasi `bundleStaging` di CI.
+- Aplikasi pencatatan harian berbasis Room dengan delapan kategori: Makan,
+  Transport, Jajan, Kebutuhan lain, Kebutuhan orang tua, Top Up Coins TikTok,
+  Uang Amal, dan Tabungan.
+- Preset batas Rp 50.000, Rp 100.000, Rp 150.000, Rp 200.000 dan custom
+  positif; snapshot batas harian per tanggal.
+- Tambah, edit, hapus transaksi; dashboard harian, peringatan over-limit,
+  tabungan manual, rollover otomatis dan saldo bulanan.
+- Ringkasan bulanan, grafik pengeluaran harian dan ekspor CSV laporan.
+- Backup/restore CSV lokal; notifikasi ringkasan pengeluaran harian.
+- Settings, About, serta onboarding satu kali dengan budget awal opsional.
+- ML-004: onboarding tiga langkah dengan navigasi kembali, lewati,
+  pemulihan backup dan pemulihan draft saat rotasi.
+- ML-005: preset/custom budget, status izin notifikasi, konfirmasi backup,
+  refresh status backup dan penguncian operasi data pada Settings.
+- ML-006: pencarian catatan transaksi, filter kategori dan rentang tanggal
+  inklusif (default 30 hari), hasil terbaru lebih dahulu, edit/hapus.
+- ML-007: touch target, layout adaptif, kontras teks, status pilihan,
+  deskripsi tindakan transaksi, dan deskripsi grafik bulanan.
+- Privacy policy publik, dokumen Data Safety, dan konfigurasi backup Android.
+- Build variant `staging` dengan ID `com.kelvinht.moneylife.staging`,
+  label MoneyLife Staging, R8 dan resource shrinking; artifact APK staging
+  untuk QA. Room schema export dan pengujian migrasi v1 ke v2.
 
 ### Changed
 
@@ -54,7 +51,9 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
   antar-item 2dp.
 - Perhitungan tabungan dan rollover memakai batas harian tanggal masing-masing,
   termasuk untuk hari yang terlewat.
-- README disinkronkan dengan fitur batas harian dan struktur project terbaru.
+- ML-008: sinkronisasi README, CHANGELOG, IMPROVEMENTS, Data Safety dan
+  penandaan bukti release candidate historis agar tidak dianggap bukti build
+  terbaru.
 - Dokumen privasi dan Data Safety tidak lagi terikat pada satu nomor versi
   aplikasi.
 
@@ -81,6 +80,8 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 ### Release gates
 
 - CI menjalankan unit test, ktlint, lint debug/release, instrumentation test API
-  27/API 36, `bundleRelease`, dan `bundleStaging`.
-- Smoke test perangkat fisik (R7), Play Console (R8), aksesibilitas (R10), dan
-  tag final (R11) masih terbuka.
+  27/API 36, `assembleDebugAndroidTest`, `bundleRelease`, `bundleStaging`,
+  dan `assembleStaging`.
+- Bukti signed AAB 21 November dan smoke fisik 23 November adalah historis.
+  Full regression, UAT build terbaru, verifikasi signing, Play Console,
+  TalkBack/font 200%, dan tag final masih menjadi gate rilis.

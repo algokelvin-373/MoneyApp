@@ -1,8 +1,13 @@
 # Release Checklist — MoneyLife v1.0.0 (RC)
 
-Status: **release candidate disiapkan, belum di-tag, belum disubmit ke Play Console.**
+Status: **belum siap rilis final; signed RC lama bukan build terbaru.**
+Tag final dan submission Play Console belum terverifikasi.
 
-Tanggal persiapan: 21 November 2026 · Branch: `staging`
+Audit dokumentasi: 2 Desember 2026 · Branch: `staging` · Baseline: `7fc79ac`
+(Merge PR #34). Tanggal persiapan RC historis: 21 November 2026.
+
+ML-008 hanya memperbarui dokumentasi. Jangan menggunakan checksum, jumlah test,
+atau hasil smoke RC lama untuk menyatakan build terbaru siap rilis.
 
 ## Metadata build
 
@@ -16,8 +21,8 @@ Tanggal persiapan: 21 November 2026 · Branch: `staging`
 | JDK / Gradle / AGP | 17 / 8.11.1 / 8.9.1 |
 | `minSdk` / `targetSdk` / `compileSdk` | 27 / 36 / 36 |
 
-Kode aplikasi yang menjadi dasar RC: commit `e46cc7a`. Perubahan dokumentasi
-setelah commit tersebut tidak mengubah isi AAB aplikasi.
+Kode RC historis: commit `e46cc7a`. Setelah itu ada penambahan fitur dan
+perbaikan aplikasi; AAB historis tidak mewakili baseline saat ini.
 
 ## Perintah build dan verifikasi
 
@@ -26,7 +31,9 @@ cd moneylife_app_android
 MONEYLIFE_SIGNING_PROPERTIES=<path-ke-signing.properties> \
   ./gradlew :app:testDebugUnitTest :app:ktlintCheck \
   :app:lintDebug :app:lintRelease :app:assembleDebugAndroidTest \
-  :app:bundleRelease :app:bundleStaging
+  :app:bundleRelease :app:bundleStaging :app:assembleStaging
+
+./gradlew :app:connectedDebugAndroidTest
 
 jarsigner -verify app/build/outputs/bundle/release/app-release.aab
 jarsigner -verify app/build/outputs/bundle/staging/app-staging.aab
@@ -37,7 +44,7 @@ sha256sum app/build/outputs/bundle/staging/app-staging.aab
 Keystore dan `signing.properties` disimpan di `.vault/moneylife-release/` dan
 tidak masuk Git. Jangan pernah menyalin isi password ke dokumen ini.
 
-## Artefak RC
+## Artefak RC historis — 21 November 2026
 
 | Artefak | Ukuran | SHA-256 |
 | --- | ---: | --- |
@@ -48,32 +55,41 @@ tidak masuk Git. Jangan pernah menyalin isi password ke dokumen ini.
 *self-signed certificate* dan *no timestamp* adalah konsekuensi upload key
 lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 
-## Bukti pengujian
+## Bukti pengujian historis — bukan hasil build terbaru
 
 - Unit test: **60 test lulus** (`app/build/test-results/testDebugUnitTest`).
 - `ktlintCheck`: lulus.
 - `lintDebug` dan `lintRelease`: lulus (`abortOnError = true`).
 - `assembleDebugAndroidTest`: lulus.
 - `bundleRelease` dan `bundleStaging`: lulus.
-- CI Android terakhir untuk kode aplikasi:
+- CI Android acuan RC historis:
   [`44505218192`](https://github.com/algokelvin-373/MoneyApp/actions/runs/44505218192)
   pada `a13bba4` — `verify`, `Instrumentation API 27`, dan
   `Instrumentation API 36` hijau. Workflow juga membangun `bundleStaging`.
 - Verifikasi ulang lokal RC: 21 November 2026.
 
-## Gate yang masih terbuka
+## Bukti baseline dan gate yang masih terbuka
+
+- ML-007 PR [#34](https://github.com/algokelvin-373/MoneyApp/pull/34) merged ke
+  `7fc79ac`; CI push [46827972850](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827972850)
+  dan PR [46827981657](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827981657)
+  pada `dc4f8e1` lulus.
+- CI staging [46846223479](https://github.com/algokelvin-373/MoneyApp/actions/runs/46846223479)
+  masih berjalan saat audit. Verifikasi ulang pada commit yang akan dirilis.
 
 | Gate | Status | Tindakan |
 | --- | --- | --- |
-| R5 Play Console | ⏳ | Pemilik akun menempel privacy URL dan submit Data Safety. |
-| R5 deploy halaman | ⏳ | Halaman sumber sudah diperbarui, tetapi deploy dari `staging` diblokir environment protection GitHub Pages. Izinkan `staging` atau deploy setelah merge ke `master`. |
-| R7 smoke test | ✅ | Lulus pada TECNO KJ5n / Android 13 (API 33), 23 Nov 2026. Seluruh skenario release signed dan 5/5 instrumentation test hijau; lihat `docs/R7_PHYSICAL_SMOKE_TEST.md`. |
-| API 36 release smoke | ⏳ | Instrumentation debug API 36 sudah hijau; APK release masih perlu smoke test singkat pada emulator API 36 untuk Definition of Done final. |
-| R8 Play Console | ⏳ | Isi App content, content rating, target audience, ads, app access, store listing, testers, dan rollout. |
-| R9 ekspor/restore | ⏳ | Putuskan minimal disclosure atau implementasi ekspor/impor. |
-| R10 aksesibilitas | ⏳ | Uji TalkBack, font scale 1.0×/2.0×, contrast, dan touch target. |
-| R11 tag final | ⏳ | Tag `v1.0.0` hanya setelah smoke APK release API 36, R8/R10, dan keputusan R9 selesai. |
-| Keputusan staging | ⏳ | Tetap aplikasi terpisah (`.staging`) atau hapus suffix jika harus memakai app Play yang sama. |
+| ML-001 | Terbuka | Validasi konsistensi saldo Home pada tanggal lain di bulan berjalan. |
+| ML-009 | Terbuka | Feature freeze setelah semua blocker scope v1.0.0 ditinjau. |
+| ML-010 / R1, R3, R4, R6 | Terbuka untuk build final | Regression, unit test, lint, R8/build dan instrumentation API 27/36 pada commit final. |
+| ML-011 / R7 | Bukti historis | Ulangi smoke/UAT perangkat fisik; TECNO KJ5n/API 33 lulus 23 Nov 2026 untuk build lama. Uji juga release APK API 36. |
+| ML-011 / R9 | Implementasi tersedia | Validasi backup dan restore CSV setelah reinstall, file rusak, ekspor laporan, dan disclosure. |
+| ML-011 / R10 | Implementasi tersedia | Uji manual TalkBack, font 100%/200%, layout, contrast dan touch target. |
+| ML-012 | Terbuka | Selesaikan temuan kritis UAT. |
+| ML-013 / R2 | Bukti historis | Build signed APK/AAB final, verifikasi signature dan checksum baru; verifikasi backup upload key. |
+| ML-014 / R5, R8 | Terbuka | Verifikasi URL privacy terbaru tanpa login, submit Data Safety, App content, store listing, testers, dan konfigurasi track. |
+| ML-015 / R11 | Terbuka | Review readiness, persetujuan rilis, tag final setelah seluruh gate terpenuhi. |
+| Keputusan staging | Terbuka | Konfirmasi penggunaan app ID terpisah untuk QA dan app ID production untuk Play Console. |
 
 ## Checklist Play Console (belum dieksekusi)
 
@@ -91,7 +107,9 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 
 ## Prosedur tag final
 
-1. Selesaikan smoke APK release API 36, R8, dan R10; putuskan R9 dan keputusan staging. R7 sudah lulus pada perangkat fisik.
+1. Selesaikan blocker ML-001 dan gate ML-009–ML-014, termasuk pengujian
+   fisik build terbaru, smoke release API 36, backup/restore, accessibility,
+   dan persiapan Play Console. Bukti R7 lama tidak menggantikan UAT terbaru.
 2. Freeze commit release dan pastikan working tree bersih.
 3. Jalankan ulang seluruh gate dari checkout bersih.
 4. Build AAB final, verifikasi `jarsigner`, hitung SHA-256 final, dan perbarui
