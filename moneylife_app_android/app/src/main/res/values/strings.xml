@@ -179,7 +179,7 @@
     <string name="onboarding_savings_title">Bangun tabungan</string>
     <string name="onboarding_savings_body">Sisa budget hari yang telah berlalu dihitung sebagai tabungan. Anda juga dapat mencatat Tabungan langsung tanpa menambah pengeluaran.</string>
     <string name="onboarding_start">Mulai</string>
-    <string name="onboarding_restore_first">Backup ditemukan. Kosongkan budget awal dan pulihkan data terlebih dahulu.</string>
+    <string name="onboarding_restore_first">Backup ditemukan. Kembali ke langkah pertama untuk memulihkan data, atau kosongkan budget awal.</string>
     <string name="about_title">Tentang MoneyLife</string>
     <string name="about_version_label">Versi</string>
     <string name="about_version_format">Versi %1$s</string>
@@ -190,4 +190,9 @@
     <string name="about_no_browser">Tidak ada aplikasi untuk membuka tautan.</string>
     <string name="about_project_url" translatable="false">https://github.com/algokelvin-373/MoneyApp</string>
     <string name="about_feedback_url" translatable="false">https://github.com/algokelvin-373/MoneyApp/issues</string>
+    <string name="onboarding_step_placeholder">Langkah 1 dari 3</string>
+    <string name="onboarding_step_format">Langkah %1$d dari %2$d</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_skip">Lewati panduan</string>
+    <string name="onboarding_restore_hint">Pernah menggunakan MoneyLife? Pulihkan backup CSV sebelum mengatur budget baru.</string>
 </resources>

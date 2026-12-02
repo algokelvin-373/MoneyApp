@@ -10,6 +10,7 @@ import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,6 +25,7 @@ import com.kelvinht.moneylife.presentation.settings.SettingsActivity
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -49,10 +51,47 @@ class SettingsOnboardingAboutTest {
     @Test
     fun onboardingRejectsZeroBudgetAndDoesNotMarkComplete() {
         ActivityScenario.launch(OnboardingActivity::class.java).use {
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
             onView(withId(R.id.inputInitialLimit)).perform(scrollTo(), replaceText("0"), closeSoftKeyboard())
             onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
             onView(withId(R.id.inputInitialLimit)).check(matches(hasErrorText(context.getString(R.string.custom_limit_invalid))))
             assertFalse(preferences.onboardingComplete)
+        }
+    }
+
+    @Test
+    fun onboardingNavigatesAndRestoresBudgetAfterRecreation() {
+        ActivityScenario.launch(OnboardingActivity::class.java).use { scenario ->
+            onView(withId(R.id.buttonRestore)).perform(scrollTo()).check(matches(isEnabled()))
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
+            onView(withId(R.id.inputInitialLimit)).perform(scrollTo(), replaceText("125000"), closeSoftKeyboard())
+            scenario.recreate()
+            onView(withId(R.id.inputInitialLimit)).check(matches(withText("125000")))
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
+            onView(withId(R.id.textSavingsTitle)).perform(scrollTo()).check(matches(isDisplayed()))
+            onView(withId(R.id.buttonBack)).perform(scrollTo(), click())
+            onView(withId(R.id.inputInitialLimit)).check(matches(withText("125000")))
+            assertFalse(preferences.onboardingComplete)
+        }
+    }
+
+    @Test
+    fun finishingOnboardingPersistsCompletion() {
+        ActivityScenario.launch(OnboardingActivity::class.java).use {
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
+            onView(withId(R.id.buttonStart)).perform(scrollTo(), click())
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            assertTrue(preferences.onboardingComplete)
+        }
+    }
+
+    @Test
+    fun skippingOnboardingPersistsCompletion() {
+        ActivityScenario.launch(OnboardingActivity::class.java).use {
+            onView(withId(R.id.buttonSkip)).perform(scrollTo(), click())
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            assertTrue(preferences.onboardingComplete)
         }
     }
 
