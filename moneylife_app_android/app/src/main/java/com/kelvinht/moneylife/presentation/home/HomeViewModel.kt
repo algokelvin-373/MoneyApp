@@ -50,7 +50,7 @@ class HomeViewModel(
             .flatMapLatest { key ->
                 combine(
                     getDailyExpenses(key),
-                    observeSavingsBalance(DateUtils.monthKeyOf(key)),
+                    observeSavingsBalance(key),
                     observeDailyLimit(key),
                 ) { expenses, savingsBalance, dailyLimit ->
                     toUiState(

@@ -287,6 +287,46 @@ class HomeViewModelTest {
             assertEquals(100_000L, viewModel.uiState.value.limit)
         }
 
+    @Test
+    fun historicalSavingsAccumulateThroughSelectedDate() =
+        runTest(mainDispatcher) {
+            savingsRepository.saveDailySavings(
+                mapOf(
+                    "2020-01-01" to 40_000L,
+                    "2020-01-02" to 20_000L,
+                    "2020-01-03" to 30_000L,
+                    "2019-12-31" to 100_000L,
+                ),
+            )
+            val viewModel = createViewModel()
+            observe(viewModel)
+
+            for ((date, expected) in listOf("2020-01-01" to 40_000L, "2020-01-02" to 60_000L, "2020-01-03" to 90_000L)) {
+                viewModel.selectDate(date)
+                advanceUntilIdle()
+                assertEquals(date, viewModel.uiState.value.dateKey)
+                assertEquals(expected, viewModel.uiState.value.savingsBalance)
+            }
+        }
+
+    @Test
+    fun currentDayAddsManualSavingsButNotUnfinishedOrStaleAutomaticSavings() =
+        runTest(mainDispatcher) {
+            val today = DateUtils.todayKey()
+            val yesterday = dateKeyOfDays(-1)
+            savingsRepository.saveDailySavings(mapOf(yesterday to 40_000L, today to 99_000L))
+            expenseRepository.seed(expense(20_000L, today).copy(category = ExpenseCategory.TABUNGAN))
+            val viewModel = createViewModel()
+            observe(viewModel)
+            val settled = if (DateUtils.monthKeyOf(yesterday) == DateUtils.monthKeyOf(today)) 40_000L else 0L
+
+            assertEquals(settled + 20_000L, viewModel.uiState.value.savingsBalance)
+            assertEquals(0L, viewModel.uiState.value.spent)
+            viewModel.deleteExpense(expenseRepository.current().single().id)
+            advanceUntilIdle()
+            assertEquals(settled, viewModel.uiState.value.savingsBalance)
+        }
+
     private fun createViewModel(limitRepository: FakeDailyLimitRepository = dailyLimitRepository): HomeViewModel =
         HomeViewModel(
             getDailyExpenses = GetDailyExpensesUseCase(expenseRepository),

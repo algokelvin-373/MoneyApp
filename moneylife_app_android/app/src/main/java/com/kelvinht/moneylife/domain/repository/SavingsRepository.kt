@@ -3,7 +3,11 @@ package com.kelvinht.moneylife.domain.repository
 import kotlinx.coroutines.flow.Flow
 
 interface SavingsRepository {
-    fun observeBalance(monthKey: String): Flow<Long>
+    /** Settled savings for a month, limited to the inclusive date cutoff. */
+    fun observeBalance(
+        monthKey: String,
+        throughDate: String,
+    ): Flow<Long>
 
     suspend fun getMonthlySavings(monthKey: String): Long
 

@@ -5,6 +5,7 @@ import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import com.kelvinht.moneylife.domain.model.MonthlyExpenseSummary
 import com.kelvinht.moneylife.domain.repository.ExpenseRepository
 import com.kelvinht.moneylife.domain.repository.SavingsRepository
+import kotlinx.coroutines.flow.first
 
 class GetMonthlyExpenseSummaryUseCase(
     private val expenseRepository: ExpenseRepository,
@@ -31,11 +32,18 @@ class GetMonthlyExpenseSummaryUseCase(
                 0L
             }
 
+        val settledSavings =
+            if (DateUtils.monthKeyOf(todayKey) == monthKey) {
+                ObserveSavingsBalanceUseCase(savingsRepository)(todayKey, todayKey).first()
+            } else {
+                savingsRepository.getMonthlySavings(monthKey)
+            }
+
         return MonthlyExpenseSummary(
             totalExpenses = spending.sumOf { it.amount },
             categoryTotals = categoryTotals,
             dailyTotals = dailyTotals,
-            totalSavings = savingsRepository.getMonthlySavings(monthKey) + currentDaySavings,
+            totalSavings = settledSavings + currentDaySavings,
         )
     }
 }

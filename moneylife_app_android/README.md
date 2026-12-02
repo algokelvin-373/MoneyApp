@@ -91,12 +91,15 @@ termasuk hari tanpa pengeluaran; hari berjalan belum diselesaikan otomatis.
 Tambah/edit/hapus transaksi tanggal lampau menghitung ulang tabungan tanggal
 tersebut. Data bulan sebelumnya tetap tersimpan.
 
-Ringkasan bulanan menambahkan tabungan manual hari ini pada bulan berjalan
-ke tabungan harian yang sudah diselesaikan. Pada baseline audit ini,
-`HomeViewModel` menambahkan tabungan manual hari ini hanya ketika tanggal
-yang dipilih adalah hari ini. Konsistensi saldo beranda saat melihat tanggal
-lain dalam bulan yang sama masih perlu divalidasi pada ML-001/ML-010; lihat
-[IMPROVEMENTS.md](IMPROVEMENTS.md).
+Saldo Tabungan di Home adalah akumulasi sejak awal bulan sampai tanggal yang
+dipilih. Tanggal lampau menghitung tabungan yang sudah diselesaikan sampai
+tanggal tersebut; tanggal hari ini menghitung tabungan yang sudah
+diselesaikan sampai kemarin ditambah tabungan manual hari ini. Sisa budget
+hari berjalan belum menjadi tabungan otomatis. Ringkasan bulanan menampilkan
+total bulan tersebut (bulan berjalan: total sementara). Pada akhir bulan
+total final sama dengan akumulasi pada tanggal terakhir setelah rollover.
+Akumulasi bulan baru dimulai dari nol sebelum transaksi tabungan pertama.
+Lihat [IMPROVEMENTS.md](IMPROVEMENTS.md) untuk gate validasi ML-001.
 
 ## Backup, Restore, dan Ekspor Laporan
 

@@ -43,14 +43,17 @@ class GetMonthlyExpenseSummaryUseCaseTest {
                 expense(ExpenseCategory.TABUNGAN, 20_000L, today, 2L),
             )
             val savings = FakeSavingsRepository()
-            savings.saveDailySaving("$month-01", 10_000L)
+            val yesterday = DateUtils.dateKey(DateUtils.parseDate(today).minusDays(1))
+            savings.saveDailySaving(yesterday, 10_000L)
+            savings.saveDailySaving(today, 99_000L)
 
             val summary = GetMonthlyExpenseSummaryUseCase(expenses, savings)(month)
 
             assertEquals(40_000L, summary.totalExpenses)
             assertEquals(40_000L, summary.dailyTotals[today])
             assertEquals(20_000L, summary.categoryTotals[ExpenseCategory.TABUNGAN])
-            assertEquals(30_000L, summary.totalSavings)
+            val expectedSavings = if (DateUtils.monthKeyOf(yesterday) == month) 30_000L else 20_000L
+            assertEquals(expectedSavings, summary.totalSavings)
         }
 
     private fun expense(

@@ -80,7 +80,7 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 
 | Gate | Status | Tindakan |
 | --- | --- | --- |
-| ML-001 | Terbuka | Validasi konsistensi saldo Home pada tanggal lain di bulan berjalan. |
+| ML-001 | Perbaikan terarah; CI dan UAT diperlukan | Validasi akumulasi sejak awal bulan hingga tanggal terpilih, rollover, edit/hapus, dan total bulan final. |
 | ML-009 | Terbuka | Feature freeze setelah semua blocker scope v1.0.0 ditinjau. |
 | ML-010 / R1, R3, R4, R6 | Terbuka untuk build final | Regression, unit test, lint, R8/build dan instrumentation API 27/36 pada commit final. |
 | ML-011 / R7 | Bukti historis | Ulangi smoke/UAT perangkat fisik; TECNO KJ5n/API 33 lulus 23 Nov 2026 untuk build lama. Uji juga release APK API 36. |

@@ -67,6 +67,11 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Fixed
 
+- ML-001: saldo Home dibatasi hingga tanggal terpilih dalam bulan yang sama;
+  tabungan manual hari berjalan ditambahkan tanpa menghitung sisa budget
+  yang belum final. Ringkasan bulan berjalan menggunakan cutoff settled yang
+  sama. Tambah regression test untuk rollover dan perubahan transaksi.
+
 - Daftar pengeluaran dapat discroll saat isinya melebihi tinggi layar.
 - Jarak tombol **Catat Pengeluaran** dari daftar pengeluaran diperbaiki.
 - Resource view yang tidak terpakai dihapus.
