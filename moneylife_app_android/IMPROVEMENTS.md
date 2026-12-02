@@ -19,7 +19,7 @@ belum selesai saat audit. Bukti ini bukan pengujian final untuk ML-008.
 
 | Task | Status audit baseline | Bukti / tindak lanjut |
 | --- | --- | --- |
-| ML-001 | Validasi belum tuntas | Tabungan manual dan rollover ada (PR #26); konsistensi saldo bulan berjalan di Home masih perlu dibuktikan. |
+| ML-001 | Perbaikan terarah; verifikasi CI diperlukan | Business rule: akumulasi saldo sampai tanggal terpilih, bukan saldo yang sama sepanjang bulan. Query dibatasi tanggal; uji unit/Room ditambahkan. |
 | ML-002 | Merged | PR [#28](https://github.com/algokelvin-373/MoneyApp/pull/28): validasi backup dan status file; regression restore tetap diperlukan. |
 | ML-003 | Merged | PR [#29](https://github.com/algokelvin-373/MoneyApp/pull/29) dan [#30](https://github.com/algokelvin-373/MoneyApp/pull/30): resource cleanup, privasi, credential audit; verifikasi halaman publik terbaru belum dibuktikan. |
 | ML-004 | Merged | PR [#31](https://github.com/algokelvin-373/MoneyApp/pull/31): onboarding tiga langkah. |
@@ -34,10 +34,13 @@ belum selesai saat audit. Bukti ini bukan pengujian final untuk ML-008.
 - `DailyBudget` menghitung tabungan harian sebagai sisa budget nonnegatif
   ditambah transaksi Tabungan. `GetMonthlyExpenseSummaryUseCase` memasukkan
   tabungan manual hari ini ke total bulan berjalan.
-- `HomeViewModel.toUiState` masih menambahkan tabungan manual hari ini hanya
-  jika tanggal yang dilihat adalah hari ini. Verifikasi saldo bulan berjalan
-  saat berpindah ke tanggal lain, termasuk skenario edit/hapus transaksi.
-  Jangan menutup ML-001 berdasarkan keberadaan kategori Tabungan saja.
+- Business rule ML-001 dikonfirmasi: saldo Home bertambah dari hari ke hari,
+  sampai tanggal terpilih. `ObserveSavingsBalanceUseCase` membatasi tabungan
+  settled pada tanggal tersebut dan paling lambat kemarin; tabungan manual
+  hari ini hanya ditambahkan untuk hari ini. Total bulan final tetap ada di
+  Monthly Summary. Unit test dan instrumentation Room mencakup cutoff tanggal,
+  rollover, edit/hapus, dan pergantian bulan. Merge hanya setelah CI terbaru
+  sukses; UAT perangkat fisik tetap diperlukan pada ML-011.
 - CSV backup sudah tersedia, tetapi bukan backup terenkripsi. Restore pada
   data pengguna kosong, pemulihan setelah reinstall, validasi file rusak,
   dan pencegahan overwrite snapshot kosong perlu diuji pada build terbaru.

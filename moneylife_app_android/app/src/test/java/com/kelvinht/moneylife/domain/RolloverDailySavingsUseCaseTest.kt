@@ -247,7 +247,10 @@ private class FakeSavingsRepository(
     val saved = linkedMapOf<String, Long>()
     private val balance = MutableStateFlow(0L)
 
-    override fun observeBalance(monthKey: String): Flow<Long> = balance
+    override fun observeBalance(
+        monthKey: String,
+        throughDate: String,
+    ): Flow<Long> = MutableStateFlow(saved.filterKeys { it.startsWith("$monthKey-") && it <= throughDate }.values.sum())
 
     override suspend fun getMonthlySavings(monthKey: String): Long = saved.filterKeys { it.startsWith(monthKey) }.values.sum()
 

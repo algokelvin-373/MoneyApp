@@ -9,7 +9,10 @@ import kotlinx.coroutines.flow.Flow
 class SavingsRepositoryImpl(
     private val dao: SavingsDao,
 ) : SavingsRepository {
-    override fun observeBalance(monthKey: String): Flow<Long> = dao.observeBalance(monthKey)
+    override fun observeBalance(
+        monthKey: String,
+        throughDate: String,
+    ): Flow<Long> = dao.observeBalance(monthKey, throughDate)
 
     override suspend fun getMonthlySavings(monthKey: String): Long = dao.getMonthlySavings(monthKey)
 

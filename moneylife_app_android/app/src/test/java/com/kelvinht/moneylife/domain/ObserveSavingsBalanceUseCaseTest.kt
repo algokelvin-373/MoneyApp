@@ -1,9 +1,7 @@
 package com.kelvinht.moneylife.domain
 
-import com.kelvinht.moneylife.domain.repository.SavingsRepository
 import com.kelvinht.moneylife.domain.usecase.ObserveSavingsBalanceUseCase
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.kelvinht.moneylife.testing.FakeSavingsRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -11,63 +9,55 @@ import org.junit.Test
 
 class ObserveSavingsBalanceUseCaseTest {
     @Test
-    fun balanceOnlyCountsSavingsInRequestedMonth() =
+    fun balanceAccumulatesOnlyThroughSelectedDay() =
         runBlocking {
-            val repository =
-                MonthSavingsRepository(
-                    saved =
-                        mapOf(
-                            "2026-09-30" to 20_000L,
-                            "2026-10-01" to 50_000L,
-                            "2026-10-02" to 30_000L,
-                        ),
-                )
+            val repository = FakeSavingsRepository()
+            repository.saveDailySavings(
+                mapOf(
+                    "2026-09-30" to 20_000L,
+                    "2026-10-01" to 40_000L,
+                    "2026-10-02" to 20_000L,
+                    "2026-10-03" to 30_000L,
+                ),
+            )
             val useCase = ObserveSavingsBalanceUseCase(repository)
 
-            assertEquals(80_000L, useCase("2026-10").first())
+            assertEquals(40_000L, useCase("2026-10-01", "2026-10-04").first())
+            assertEquals(60_000L, useCase("2026-10-02", "2026-10-04").first())
+            assertEquals(90_000L, useCase("2026-10-03", "2026-10-04").first())
         }
 
     @Test
-    fun balanceIsZeroWhenNoSavingsInMonth() =
+    fun newMonthStartsAtZeroAndPreviousMonthRemainsAccessible() =
         runBlocking {
-            val repository = MonthSavingsRepository(saved = mapOf("2026-09-30" to 20_000L))
+            val repository = FakeSavingsRepository()
+            repository.saveDailySavings(mapOf("2026-09-29" to 10_000L, "2026-09-30" to 20_000L))
             val useCase = ObserveSavingsBalanceUseCase(repository)
 
-            assertEquals(0L, useCase("2026-10").first())
+            assertEquals(0L, useCase("2026-10-01", "2026-10-01").first())
+            assertEquals(30_000L, useCase("2026-09-30", "2026-10-01").first())
+            assertEquals(0L, useCase("2026-08-31", "2026-10-01").first())
         }
 
     @Test
-    fun previousMonthStillReachable() =
+    fun currentDayDoesNotCountStaleSettledRows() =
         runBlocking {
-            val repository =
-                MonthSavingsRepository(
-                    saved =
-                        mapOf(
-                            "2026-09-29" to 10_000L,
-                            "2026-09-30" to 20_000L,
-                        ),
-                )
-            val useCase = ObserveSavingsBalanceUseCase(repository)
+            val repository = FakeSavingsRepository()
+            repository.saveDailySavings(mapOf("2026-10-01" to 40_000L, "2026-10-02" to 99_000L, "2026-10-03" to 100_000L))
 
-            assertEquals(30_000L, useCase("2026-09").first())
+            assertEquals(40_000L, ObserveSavingsBalanceUseCase(repository)("2026-10-02", "2026-10-02").first())
         }
-}
 
-private class MonthSavingsRepository(
-    private val saved: Map<String, Long> = emptyMap(),
-) : SavingsRepository {
-    override fun observeBalance(monthKey: String): Flow<Long> = MutableStateFlow(saved.filterKeys { it.startsWith(monthKey) }.values.sum())
+    @Test
+    fun recalculatedDayChangesOnlyThatDayAndLaterBalances() =
+        runBlocking {
+            val repository = FakeSavingsRepository()
+            repository.saveDailySavings(mapOf("2026-10-01" to 40_000L, "2026-10-02" to 20_000L, "2026-10-03" to 30_000L))
+            val useCase = ObserveSavingsBalanceUseCase(repository)
+            repository.saveDailySaving("2026-10-02", 5_000L)
 
-    override suspend fun getMonthlySavings(monthKey: String): Long = saved.filterKeys { it.startsWith(monthKey) }.values.sum()
-
-    override suspend fun saveDailySaving(
-        dateKey: String,
-        amount: Long,
-    ) = Unit
-
-    override suspend fun saveDailySavings(savings: Map<String, Long>) = Unit
-
-    override suspend fun getLastActiveDate(): String? = null
-
-    override suspend fun setLastActiveDate(dateKey: String) = Unit
+            assertEquals(40_000L, useCase("2026-10-01", "2026-10-04").first())
+            assertEquals(45_000L, useCase("2026-10-02", "2026-10-04").first())
+            assertEquals(75_000L, useCase("2026-10-03", "2026-10-04").first())
+        }
 }

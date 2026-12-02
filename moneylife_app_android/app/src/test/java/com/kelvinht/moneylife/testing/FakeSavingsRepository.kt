@@ -19,9 +19,12 @@ class FakeSavingsRepository : SavingsRepository {
     /** The settled savings per date key. */
     fun savedSavings(): Map<String, Long> = dailySavings.value
 
-    override fun observeBalance(monthKey: String): Flow<Long> =
+    override fun observeBalance(
+        monthKey: String,
+        throughDate: String,
+    ): Flow<Long> =
         dailySavings.map { savings ->
-            savings.filterKeys { it.startsWith(monthKey) }.values.sum()
+            savings.filterKeys { it.startsWith("$monthKey-") && it <= throughDate }.values.sum()
         }
 
     override suspend fun getMonthlySavings(monthKey: String): Long = dailySavings.value.filterKeys { it.startsWith(monthKey) }.values.sum()

@@ -188,7 +188,10 @@ private class MemorySavingsRepository(
     val saved = mutableMapOf<String, Long>()
     val writesInsideTransaction = mutableListOf<Boolean>()
 
-    override fun observeBalance(monthKey: String): Flow<Long> = MutableStateFlow(saved.values.sum())
+    override fun observeBalance(
+        monthKey: String,
+        throughDate: String,
+    ): Flow<Long> = MutableStateFlow(saved.filterKeys { it.startsWith("$monthKey-") && it <= throughDate }.values.sum())
 
     override suspend fun getMonthlySavings(monthKey: String): Long = saved.filterKeys { it.startsWith(monthKey) }.values.sum()
 
