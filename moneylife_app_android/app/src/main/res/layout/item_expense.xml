@@ -49,17 +49,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textColor="@color/textSecondary"
                 android:textSize="13sp"
                 tools:text="Nasi goreng" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/textAmount"
@@ -81,20 +74,22 @@
 
         <ImageButton
             android:id="@+id/buttonEdit"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
+            android:layout_marginStart="0dp"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
             android:contentDescription="@string/edit_expense_description"
             android:src="@drawable/ic_edit_moneylife"
             app:tint="@color/textSecondary" />
 
         <ImageButton
             android:id="@+id/buttonDelete"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
+            android:layout_marginStart="0dp"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
             android:contentDescription="@string/delete"
             android:src="@drawable/ic_delete"
             app:tint="@color/textSecondary" />

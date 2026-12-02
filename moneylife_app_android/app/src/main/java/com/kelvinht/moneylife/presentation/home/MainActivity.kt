@@ -23,6 +23,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -367,7 +368,13 @@ class MainActivity : AppCompatActivity() {
             }
         val accentColor = ContextCompat.getColor(this, accentColorRes)
         binding.progressDaily.setIndicatorColor(accentColor)
-        binding.textRemaining.setTextColor(accentColor)
+        val textColorRes =
+            when (state.budgetStatus) {
+                BudgetStatus.SAFE -> R.color.budgetSafeText
+                BudgetStatus.WARNING -> R.color.budgetWarningText
+                BudgetStatus.OVER -> R.color.budgetErrorText
+            }
+        binding.textRemaining.setTextColor(ContextCompat.getColor(this, textColorRes))
 
         if (state.budgetStatus == BudgetStatus.OVER) {
             binding.textOverLimit.visibility = View.VISIBLE
@@ -451,6 +458,7 @@ class MainActivity : AppCompatActivity() {
         enabled: Boolean,
     ) {
         option.isSelected = selected
+        ViewCompat.setStateDescription(option, getString(if (selected) R.string.a11y_selected else R.string.a11y_not_selected))
         option.isEnabled = enabled
         option.alpha = if (enabled) 1f else DISABLED_LIMIT_ALPHA
         option.setBackgroundResource(

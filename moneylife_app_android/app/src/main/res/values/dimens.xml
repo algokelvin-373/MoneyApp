@@ -2,4 +2,5 @@
 <resources>
     <dimen name="default_stroke">1dp</dimen>
     <dimen name="selected_stroke">3dp</dimen>
+    <dimen name="min_touch_target">48dp</dimen>
 </resources>

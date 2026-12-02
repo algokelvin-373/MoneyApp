@@ -216,4 +216,10 @@
     <string name="history_empty">Tidak ada transaksi yang sesuai dengan filter.</string>
     <string name="history_error">Riwayat gagal dimuat. Ubah filter atau buka kembali halaman.</string>
     <string name="history_row_date">%1$s · %2$s</string>
+    <string name="a11y_selected">Dipilih</string>
+    <string name="a11y_not_selected">Belum dipilih</string>
+    <string name="a11y_edit_transaction">Ubah transaksi %1$s, %2$s, %3$s</string>
+    <string name="a11y_delete_transaction">Hapus transaksi %1$s, %2$s, %3$s</string>
+    <string name="a11y_chart_empty">Grafik pengeluaran harian %1$s. Belum ada pengeluaran.</string>
+    <string name="a11y_chart_summary">Grafik pengeluaran harian %1$s. %2$d hari dengan pengeluaran. Tertinggi tanggal %3$d, %4$s.</string>
 </resources>

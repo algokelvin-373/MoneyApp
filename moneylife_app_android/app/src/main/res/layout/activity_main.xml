@@ -24,7 +24,8 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="148dp"
+                android:layout_height="wrap_content"
+                android:minHeight="148dp"
                 android:background="@drawable/bg_header_moneylife"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -77,19 +78,17 @@
                         android:textSize="13sp" />
                 </LinearLayout>
 
-                <TextView
+                <ImageButton
                     android:id="@+id/buttonSettings"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="@dimen/min_touch_target"
+                    android:layout_height="@dimen/min_touch_target"
                     android:background="@drawable/bg_icon_dark"
                     android:clickable="true"
                     android:contentDescription="@string/settings_title"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:text="@string/settings_symbol"
-                    android:textColor="@color/colorOnPrimary"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:padding="12dp"
+                    android:src="@drawable/ic_settings_moneylife"
+                    app:tint="@color/colorOnPrimary" />
 
 
             </LinearLayout>
@@ -129,12 +128,15 @@
                         <TextView
                             android:id="@+id/textDate"
                             android:layout_width="match_parent"
-                            android:layout_height="40dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/min_touch_target"
                             android:layout_gravity="end"
                             android:layout_marginTop="8dp"
                             android:background="@drawable/bg_pill_outline"
                             android:contentDescription="@string/choose_date"
                             android:gravity="center"
+                            android:focusable="true"
+                            android:clickable="true"
                             android:maxWidth="180dp"
                             android:paddingStart="12dp"
                             android:paddingEnd="12dp"
@@ -149,8 +151,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:gravity="start"
+                        android:orientation="vertical">
 
                         <TextView
                             android:id="@+id/textSpent"
@@ -164,8 +166,9 @@
                         <TextView
                             android:id="@+id/textUsage"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="34dp"
+                            android:layout_marginTop="4dp"
                             android:background="@drawable/bg_pill_mint"
                             android:gravity="center"
                             android:paddingStart="12dp"
@@ -191,7 +194,7 @@
 
                         <HorizontalScrollView
                             android:layout_width="match_parent"
-                            android:layout_height="40dp"
+                            android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:fillViewport="false"
                             android:overScrollMode="never"
@@ -199,7 +202,7 @@
 
                             <LinearLayout
                                 android:layout_width="wrap_content"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
                                 android:background="@drawable/bg_pill_outline"
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal"
@@ -207,72 +210,92 @@
 
                                 <TextView
                                     android:id="@+id/buttonLimit50"
-                                    android:layout_width="50dp"
-                                    android:layout_height="match_parent"
+                                    android:layout_width="wrap_content"
+                                    android:minWidth="@dimen/min_touch_target"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/min_touch_target"
                                     android:background="@android:color/transparent"
                                     android:clickable="true"
                                     android:contentDescription="@string/daily_limit_50k_description"
                                     android:focusable="true"
                                     android:gravity="center"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
                                     android:text="@string/daily_limit_option_50k"
                                     android:textColor="@color/textSecondary"
-                                    android:textSize="10sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold" />
 
                                 <TextView
                                     android:id="@+id/buttonLimit100"
-                                    android:layout_width="50dp"
-                                    android:layout_height="match_parent"
+                                    android:layout_width="wrap_content"
+                                    android:minWidth="@dimen/min_touch_target"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/min_touch_target"
                                     android:background="@android:color/transparent"
                                     android:clickable="true"
                                     android:contentDescription="@string/daily_limit_100k_description"
                                     android:focusable="true"
                                     android:gravity="center"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
                                     android:text="@string/daily_limit_option_100k"
                                     android:textColor="@color/textSecondary"
-                                    android:textSize="10sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold" />
 
                                 <TextView
                                     android:id="@+id/buttonLimit150"
-                                    android:layout_width="50dp"
-                                    android:layout_height="match_parent"
+                                    android:layout_width="wrap_content"
+                                    android:minWidth="@dimen/min_touch_target"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/min_touch_target"
                                     android:background="@android:color/transparent"
                                     android:clickable="true"
                                     android:contentDescription="@string/daily_limit_150k_description"
                                     android:focusable="true"
                                     android:gravity="center"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
                                     android:text="@string/daily_limit_option_150k"
                                     android:textColor="@color/textSecondary"
-                                    android:textSize="10sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold" />
 
                                 <TextView
                                     android:id="@+id/buttonLimit200"
-                                    android:layout_width="50dp"
-                                    android:layout_height="match_parent"
+                                    android:layout_width="wrap_content"
+                                    android:minWidth="@dimen/min_touch_target"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/min_touch_target"
                                     android:background="@android:color/transparent"
                                     android:clickable="true"
                                     android:contentDescription="@string/daily_limit_200k_description"
                                     android:focusable="true"
                                     android:gravity="center"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
                                     android:text="@string/daily_limit_option_200k"
                                     android:textColor="@color/textSecondary"
-                                    android:textSize="10sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold" />
 
                                 <TextView
                                     android:id="@+id/buttonLimitCustom"
-                                    android:layout_width="62dp"
-                                    android:layout_height="match_parent"
+                                    android:layout_width="wrap_content"
+                                    android:minWidth="@dimen/min_touch_target"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="@dimen/min_touch_target"
                                     android:background="@android:color/transparent"
                                     android:clickable="true"
                                     android:contentDescription="@string/daily_limit_custom_description"
                                     android:focusable="true"
                                     android:gravity="center"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
                                     android:text="@string/daily_limit_option_custom"
                                     android:textColor="@color/textSecondary"
-                                    android:textSize="10sp"
+                                    android:textSize="12sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
                         </HorizontalScrollView>
@@ -414,7 +437,8 @@
                 <TextView
                     android:id="@+id/buttonMonthlySummary"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
                     android:background="@drawable/bg_pill_outline"
                     android:clickable="true"
                     android:contentDescription="@string/monthly_summary_title"
@@ -461,9 +485,12 @@
                 <TextView
                     android:id="@+id/buttonToday"
                     android:layout_width="wrap_content"
-                    android:layout_height="36dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
                     android:background="@drawable/bg_pill_outline"
                     android:gravity="center"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:text="@string/back_to_today"
@@ -486,7 +513,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginEnd="20dp"
@@ -499,6 +526,8 @@
                     android:layout_height="48dp"
                     android:background="@drawable/bg_pill_outline"
                     android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/previous_day_symbol"
                     android:contentDescription="@string/previous_day"
                     android:textColor="@color/colorPrimaryDark"
@@ -507,9 +536,12 @@
                 <TextView
                     android:id="@+id/textHistoryDate"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/min_touch_target"
                     android:layout_weight="1"
                     android:gravity="center"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:contentDescription="@string/choose_date"
                     android:textColor="@color/colorPrimaryDark"
                     android:textSize="13sp"
@@ -522,6 +554,8 @@
                     android:layout_height="48dp"
                     android:background="@drawable/bg_pill_outline"
                     android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:text="@string/next_day_symbol"
                     android:contentDescription="@string/next_day"
                     android:textColor="@color/colorPrimaryDark"
@@ -547,7 +581,8 @@
                 <LinearLayout
                     android:id="@+id/emptyState"
                     android:layout_width="match_parent"
-                    android:layout_height="300dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="220dp"
                     android:background="@drawable/bg_empty_dashed"
                     android:gravity="center"
                     android:orientation="vertical"
@@ -585,7 +620,9 @@
 
                     <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="46dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="46dp"
+                        android:padding="8dp"
                         android:layout_marginTop="18dp"
                         android:background="@drawable/bg_info"
                         android:gravity="center"
@@ -598,8 +635,11 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/fabAdd"
-                android:layout_width="300dp"
-                android:layout_height="60dp"
+                android:layout_width="match_parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_height="wrap_content"
+                android:minHeight="60dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="24dp"
                 android:text="@string/add_expense_button"
