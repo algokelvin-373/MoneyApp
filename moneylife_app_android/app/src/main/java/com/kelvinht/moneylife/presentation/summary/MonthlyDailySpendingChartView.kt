@@ -8,6 +8,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.kelvinht.moneylife.R
 import com.kelvinht.moneylife.core.format.RupiahFormatter
+import com.kelvinht.moneylife.core.util.DateUtils
 import java.time.YearMonth
 
 class MonthlyDailySpendingChartView
@@ -46,7 +47,21 @@ class MonthlyDailySpendingChartView
         ) {
             selectedMonth = month
             dailyTotals = totals
-            contentDescription = context.getString(R.string.monthly_chart_accessibility, month)
+            val summary = MonthlyChartSummary.from(month, totals)
+            val label = DateUtils.monthLabel(month.atDay(1).toString())
+            contentDescription =
+                if (summary.peakDay == null) {
+                    context.getString(R.string.a11y_chart_empty, label)
+                } else {
+                    context.getString(
+                        R.string.a11y_chart_summary,
+                        label,
+                        summary.activeDays,
+                        summary.peakDay,
+                        RupiahFormatter.format(summary.peakAmount),
+                    )
+                }
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
             invalidate()
         }
 

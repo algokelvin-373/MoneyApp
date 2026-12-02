@@ -12,6 +12,8 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Added
 
+- ML-007: peningkatan UI/UX dan aksesibilitas untuk touch target, layout yang menyesuaikan ukuran teks, kontras budget, status pilihan, dan deskripsi grafik bulanan.
+
 - ML-006: halaman riwayat transaksi dengan pencarian catatan, filter kategori dan rentang tanggal inklusif, serta hasil terbaru lebih dahulu.
 
 - ML-005: pilihan preset/custom budget, status izin notifikasi Android, konfirmasi backup, refresh status backup, dan penguncian operasi data yang sedang berjalan.

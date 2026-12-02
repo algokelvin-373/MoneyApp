@@ -10,7 +10,8 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="74dp"
+        android:layout_height="wrap_content"
+        android:minHeight="74dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="18dp"
@@ -18,8 +19,8 @@
 
         <ImageButton
             android:id="@+id/buttonBack"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
             android:background="@drawable/bg_pill_outline"
             android:contentDescription="@string/navigate_back"
             android:elevation="2dp"
@@ -39,8 +40,8 @@
 
         <ImageButton
             android:id="@+id/buttonReset"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
             android:background="@drawable/bg_pill_outline"
             android:contentDescription="@string/reset_form"
             android:elevation="2dp"
@@ -74,7 +75,8 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="wrap_content"
+                android:minHeight="150dp"
                 app:cardCornerRadius="22dp"
                 app:cardElevation="3dp"
                 app:strokeColor="@color/cardBorder"
@@ -82,7 +84,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="14dp">
 
@@ -103,7 +105,8 @@
 
                         <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="30dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="30dp"
                             android:background="@drawable/bg_pill_mint"
                             android:gravity="center"
                             android:paddingStart="12dp"
@@ -115,7 +118,8 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/min_touch_target"
                         android:layout_marginTop="6dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
@@ -131,7 +135,8 @@
                         <EditText
                             android:id="@+id/inputAmount"
                             android:layout_width="0dp"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="@dimen/min_touch_target"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
                             android:background="@android:color/transparent"
@@ -152,20 +157,20 @@
                         android:layout_height="1dp"
                         android:background="@color/track" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="38dp"
-                        android:layout_marginTop="6dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
+                    <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
+                            android:layout_marginTop="6dp"
                             android:text="@string/quick_add_label"
                             android:textColor="@color/navMuted"
                             android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/quick10"
@@ -204,7 +209,8 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="84dp"
+                android:layout_height="wrap_content"
+                android:minHeight="84dp"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
@@ -212,6 +218,7 @@
                     android:id="@+id/categoryMakan"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
@@ -222,11 +229,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -246,7 +257,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_makan"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp"
@@ -270,6 +280,7 @@
                     android:id="@+id/categoryTransport"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -281,11 +292,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -305,7 +320,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_transport"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -329,6 +343,7 @@
                     android:id="@+id/categoryJajan"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -340,11 +355,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -364,7 +383,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_jajan"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -388,6 +406,7 @@
                     android:id="@+id/categoryUangAmal"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -399,11 +418,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical">
 
@@ -423,7 +446,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="4dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_uang_amal"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -446,7 +468,8 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="84dp"
+                android:layout_height="wrap_content"
+                android:minHeight="84dp"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
@@ -454,6 +477,7 @@
                     android:id="@+id/categoryKebutuhanLain"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
@@ -464,11 +488,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="4dp">
@@ -489,7 +517,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_kebutuhan_lain"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -513,6 +540,7 @@
                     android:id="@+id/categoryKebutuhanOrangTua"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -524,11 +552,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="4dp">
@@ -549,7 +581,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_kebutuhan_orang_tua"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -573,6 +604,7 @@
                     android:id="@+id/categoryTopUpCoinsTiktok"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -584,11 +616,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="4dp">
@@ -609,7 +645,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_top_up_coins_tiktok"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -633,6 +668,7 @@
                     android:id="@+id/categoryTabungan"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:minHeight="84dp"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:clickable="true"
@@ -644,11 +680,15 @@
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="noHideDescendants">
 
                         <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="84dp"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
                             android:gravity="center"
                             android:orientation="vertical"
                             android:paddingHorizontal="4dp">
@@ -669,7 +709,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
                                 android:gravity="center"
-                                android:maxLines="2"
                                 android:text="@string/category_tabungan"
                                 android:textColor="@color/onSurface"
                                 android:textSize="12sp" />
@@ -701,7 +740,8 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
                 android:layout_marginTop="6dp"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="2dp"
@@ -710,7 +750,7 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
@@ -725,7 +765,8 @@
                     <EditText
                         android:id="@+id/inputNote"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/min_touch_target"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
@@ -744,7 +785,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="@color/colorError"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/budgetErrorText"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>

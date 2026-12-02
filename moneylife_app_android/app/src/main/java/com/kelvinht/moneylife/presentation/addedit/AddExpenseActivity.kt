@@ -5,6 +5,7 @@ import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -15,6 +16,7 @@ import com.kelvinht.moneylife.R
 import com.kelvinht.moneylife.core.format.RupiahFormatter
 import com.kelvinht.moneylife.databinding.ActivityAddExpenseBinding
 import com.kelvinht.moneylife.domain.model.ExpenseCategory
+import com.kelvinht.moneylife.presentation.common.toStyle
 import kotlinx.coroutines.launch
 
 class AddExpenseActivity : AppCompatActivity() {
@@ -85,6 +87,8 @@ class AddExpenseActivity : AppCompatActivity() {
                 ),
             )
         categoryOptions.forEach { option ->
+            option.card.contentDescription = getString(option.category.toStyle().labelRes)
+            ViewCompat.setScreenReaderFocusable(option.card, true)
             option.card.setOnClickListener { viewModel.selectCategory(option.category) }
         }
     }
@@ -166,6 +170,11 @@ class AddExpenseActivity : AppCompatActivity() {
         categoryOptions.forEach { option ->
             val isSelected = option.category == selected
             styleCategory(option.card, isSelected)
+            option.card.isSelected = isSelected
+            ViewCompat.setStateDescription(
+                option.card,
+                getString(if (isSelected) R.string.a11y_selected else R.string.a11y_not_selected),
+            )
             option.card.isEnabled = enabled
             option.card.alpha = if (enabled) 1f else 0.6f
             option.checkmark.visibility = if (isSelected) View.VISIBLE else View.GONE
