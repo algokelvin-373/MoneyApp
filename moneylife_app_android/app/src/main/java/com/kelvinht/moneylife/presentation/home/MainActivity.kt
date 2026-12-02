@@ -35,6 +35,7 @@ import com.kelvinht.moneylife.databinding.ActivityMainBinding
 import com.kelvinht.moneylife.domain.model.DailyBudget
 import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import com.kelvinht.moneylife.presentation.addedit.AddExpenseActivity
+import com.kelvinht.moneylife.presentation.history.TransactionHistoryActivity
 import com.kelvinht.moneylife.presentation.settings.SettingsActivity
 import com.kelvinht.moneylife.presentation.summary.MonthlySummaryActivity
 import kotlinx.coroutines.Dispatchers
@@ -184,6 +185,9 @@ class MainActivity : AppCompatActivity() {
         binding.buttonLimitCustom.setOnClickListener { showCustomLimitDialog() }
         binding.buttonSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        binding.buttonTransactionHistory.setOnClickListener {
+            startActivity(Intent(this, TransactionHistoryActivity::class.java))
         }
         binding.buttonMonthlySummary.setOnClickListener {
             startActivity(Intent(this, MonthlySummaryActivity::class.java))

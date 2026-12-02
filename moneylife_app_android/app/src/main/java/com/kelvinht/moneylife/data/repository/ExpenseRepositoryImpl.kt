@@ -5,12 +5,18 @@ import com.kelvinht.moneylife.data.mapper.toDomain
 import com.kelvinht.moneylife.data.mapper.toEntity
 import com.kelvinht.moneylife.domain.model.Expense
 import com.kelvinht.moneylife.domain.repository.ExpenseRepository
+import com.kelvinht.moneylife.domain.repository.TransactionHistoryRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class ExpenseRepositoryImpl(
     private val dao: ExpenseDao,
-) : ExpenseRepository {
+) : ExpenseRepository, TransactionHistoryRepository {
+    override fun observeHistory(
+        from: String,
+        to: String,
+    ): Flow<List<Expense>> = dao.observeHistory(from, to).map { entities -> entities.map { it.toDomain() } }
+
     override fun observeExpensesByDate(dateKey: String): Flow<List<Expense>> =
         dao.observeByDate(dateKey).map { entities -> entities.map { it.toDomain() } }
 

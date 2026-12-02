@@ -16,6 +16,7 @@ data class ExpenseUiModel(
     val note: String,
     val amount: Long,
     val createdAt: Long,
+    val dateKey: String? = null,
 )
 
 /**

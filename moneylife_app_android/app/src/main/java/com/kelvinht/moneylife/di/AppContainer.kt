@@ -11,7 +11,6 @@ import com.kelvinht.moneylife.data.repository.RoomTransactionRunner
 import com.kelvinht.moneylife.data.repository.SavingsRepositoryImpl
 import com.kelvinht.moneylife.domain.repository.DailyLimitProvider
 import com.kelvinht.moneylife.domain.repository.DailyLimitRepository
-import com.kelvinht.moneylife.domain.repository.ExpenseRepository
 import com.kelvinht.moneylife.domain.repository.SavingsRepository
 import com.kelvinht.moneylife.domain.repository.TransactionRunner
 import com.kelvinht.moneylife.domain.usecase.AddExpenseUseCase
@@ -23,6 +22,7 @@ import com.kelvinht.moneylife.domain.usecase.GetExpenseByIdUseCase
 import com.kelvinht.moneylife.domain.usecase.GetMonthlyExpenseSummaryUseCase
 import com.kelvinht.moneylife.domain.usecase.ObserveDailyLimitUseCase
 import com.kelvinht.moneylife.domain.usecase.ObserveSavingsBalanceUseCase
+import com.kelvinht.moneylife.domain.usecase.ObserveTransactionHistoryUseCase
 import com.kelvinht.moneylife.domain.usecase.RolloverDailySavingsUseCase
 import com.kelvinht.moneylife.domain.usecase.SetDailyLimitUseCase
 import com.kelvinht.moneylife.domain.usecase.SnapshotDailyLimitUseCase
@@ -45,7 +45,7 @@ class AppContainer(context: Context) {
             savingsDao = database.savingsDao(),
         )
 
-    private val expenseRepository: ExpenseRepository = ExpenseRepositoryImpl(database.expenseDao())
+    private val expenseRepository = ExpenseRepositoryImpl(database.expenseDao())
     private val savingsRepository: SavingsRepository = SavingsRepositoryImpl(database.savingsDao())
     private val transactionRunner: TransactionRunner = RoomTransactionRunner(database)
     private val dailyLimitRepository: DailyLimitRepository =
@@ -61,6 +61,7 @@ class AppContainer(context: Context) {
     private val dailyLimitProvider =
         DailyLimitProvider { dateKey -> getDailyLimit(dateKey) }
 
+    val observeTransactionHistory = ObserveTransactionHistoryUseCase(expenseRepository)
     val getDailyExpenses: GetDailyExpensesUseCase = GetDailyExpensesUseCase(expenseRepository)
     val calculateDailyBudget: CalculateDailyBudgetUseCase = CalculateDailyBudgetUseCase()
     val addExpense: AddExpenseUseCase =

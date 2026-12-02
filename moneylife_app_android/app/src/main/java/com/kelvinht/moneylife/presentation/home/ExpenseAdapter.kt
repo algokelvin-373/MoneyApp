@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.kelvinht.moneylife.R
 import com.kelvinht.moneylife.core.format.RupiahFormatter
 import com.kelvinht.moneylife.core.util.DateUtils
 import com.kelvinht.moneylife.databinding.ItemExpenseBinding
@@ -49,7 +50,11 @@ class ExpenseAdapter(
                 ColorStateList.valueOf(ContextCompat.getColor(context, item.style.colorRes))
             binding.textCategory.text = context.getString(item.style.labelRes)
             binding.textAmount.text = RupiahFormatter.format(item.amount)
-            binding.textTime.text = DateUtils.formatTime(item.createdAt)
+            val time = DateUtils.formatTime(item.createdAt)
+            binding.textTime.text =
+                item.dateKey?.let { date ->
+                    context.getString(R.string.history_row_date, DateUtils.shortDisplayDate(date), time)
+                } ?: time
 
             if (item.note.isBlank()) {
                 binding.textNote.visibility = View.GONE
