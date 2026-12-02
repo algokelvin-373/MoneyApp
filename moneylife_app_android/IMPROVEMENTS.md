@@ -1,12 +1,51 @@
 # Catatan Perbaikan — `moneylife_app_android`
 
-> Branch `r7-physical-smoke` · Audit ulang: 23 Nov 2026 · **Gelombang 1–6 selesai; R5 privacy policy publik; R6 CI release gate hijau; R7 physical smoke test lulus; RC 1.0.0 disiapkan**
+> **Bukti historis:** branch `r7-physical-smoke`, audit 23 Nov 2026. Status terkini ada pada bagian audit 2 Desember 2026 di bawah.
 > **Scope:** hanya `moneylife_app_android/` (app native baru). Temuan untuk `money_app_android` dikeluarkan dari dokumen ini.
 > **Baseline historis (24 Okt 2026):** `:app:testDebugUnitTest` **BUILD SUCCESSFUL** (54 test) · `:app:assembleDebug` **BUILD SUCCESSFUL** · `:app:assembleRelease` **BUILD SUCCESSFUL** (R8 + shrinkResources) · `:app:lintDebug` **BUILD SUCCESSFUL** (abortOnError) · `:app:ktlintCheck` **BUILD SUCCESSFUL** · `:app:assembleDebugAndroidTest` **BUILD SUCCESSFUL** (test instrumentasi belum dieksekusi — environment tanpa device/emulator) · JDK 17 / AGP 8.6.1.
 > **Verifikasi RC (21 Nov 2026):** AGP 8.9.1 / Gradle 8.11.1 / JDK 17 · **60 unit test** lulus · `ktlintCheck`, `lintDebug`, `lintRelease`, `assembleDebugAndroidTest`, `bundleRelease`, dan `bundleStaging` **BUILD SUCCESSFUL** · signed AAB release/staging **`jar verified`** · SHA-256 release `770aabee…`, staging `3ee6279d…`. Detail di `docs/RELEASE_CHECKLIST_v1.0.0.md`.
 > **Status eksekusi P0 (16 Nov 2026):** R1 (`5bb8f43`), R2 (`9c26788`), R4 (`e024186`), dan R5 (`7e12dfd`, publikasi `f9e714e`) sudah di-commit dan di-push. Privacy policy tersedia di `https://algokelvin-373.github.io/MoneyApp/` (HTTP 200 tanpa login, terverifikasi 16 Nov 2026). R3 terverifikasi lewat CI emulator (lihat R6). Yang tersisa untuk R5 hanya input URL dan submit form Data Safety di Play Console oleh pemilik akun. Dokumen privacy/Data Safety kini **version-neutral**; halaman publik sumbernya sudah diperbarui, tetapi deploy dari `staging` masih diblokir environment protection GitHub Pages.
 > **Status R6 (21 Nov 2026):** CI run [`44505218192`](https://github.com/algokelvin-373/MoneyApp/actions/runs/44505218192) **hijau** untuk `verify`, `Instrumentation API 27`, dan `Instrumentation API 36`. `bundleRelease`, `bundleStaging` (R8 + `shrinkResources`), dan 5 instrumentation test menjadi release gate di setiap push/PR.
 > **Status R7 (23 Nov 2026):** APK release signed `1.0.0` lulus physical smoke test pada TECNO KJ5n / Android 13 (API 33): clean install, tambah/hapus transaksi, tanggal lampau, rotasi dan process recreation, restart, rollover nyata 30 Nov→1 Des, batas Rp100.000 dan >Rp100.000, migrasi Room v1→v2, serta uninstall/reinstall. Detail: `docs/R7_PHYSICAL_SMOKE_TEST.md`.
+
+## Status terkini — audit dokumentasi 2 Desember 2026
+
+Baseline source `7fc79ac` pada `staging` mencakup merge PR #34.
+CI push dan PR ML-007 pada `dc4f8e1` berhasil
+([push](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827972850),
+[PR](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827981657)).
+CI baseline staging [46846223479](https://github.com/algokelvin-373/MoneyApp/actions/runs/46846223479)
+belum selesai saat audit. Bukti ini bukan pengujian final untuk ML-008.
+
+| Task | Status audit baseline | Bukti / tindak lanjut |
+| --- | --- | --- |
+| ML-001 | Validasi belum tuntas | Tabungan manual dan rollover ada (PR #26); konsistensi saldo bulan berjalan di Home masih perlu dibuktikan. |
+| ML-002 | Merged | PR [#28](https://github.com/algokelvin-373/MoneyApp/pull/28): validasi backup dan status file; regression restore tetap diperlukan. |
+| ML-003 | Merged | PR [#29](https://github.com/algokelvin-373/MoneyApp/pull/29) dan [#30](https://github.com/algokelvin-373/MoneyApp/pull/30): resource cleanup, privasi, credential audit; verifikasi halaman publik terbaru belum dibuktikan. |
+| ML-004 | Merged | PR [#31](https://github.com/algokelvin-373/MoneyApp/pull/31): onboarding tiga langkah. |
+| ML-005 | Merged | PR [#32](https://github.com/algokelvin-373/MoneyApp/pull/32): pengaturan budget, notifikasi dan backup. |
+| ML-006 | Merged | PR [#33](https://github.com/algokelvin-373/MoneyApp/pull/33): pencarian/filter riwayat. |
+| ML-007 | Merged | PR [#34](https://github.com/algokelvin-373/MoneyApp/pull/34): UI/UX dan accessibility; uji perangkat masih terbuka. |
+| ML-008 | Dalam perubahan dokumentasi ini | Selesai setelah verifikasi CI dan merge PR dokumentasi. |
+| ML-009–ML-015 | Gate berikutnya | Feature freeze, regression, UAT, bug fix, RC, Play Store preparation, release readiness review. |
+
+### Catatan validasi sebelum feature freeze
+
+- `DailyBudget` menghitung tabungan harian sebagai sisa budget nonnegatif
+  ditambah transaksi Tabungan. `GetMonthlyExpenseSummaryUseCase` memasukkan
+  tabungan manual hari ini ke total bulan berjalan.
+- `HomeViewModel.toUiState` masih menambahkan tabungan manual hari ini hanya
+  jika tanggal yang dilihat adalah hari ini. Verifikasi saldo bulan berjalan
+  saat berpindah ke tanggal lain, termasuk skenario edit/hapus transaksi.
+  Jangan menutup ML-001 berdasarkan keberadaan kategori Tabungan saja.
+- CSV backup sudah tersedia, tetapi bukan backup terenkripsi. Restore pada
+  data pengguna kosong, pemulihan setelah reinstall, validasi file rusak,
+  dan pencegahan overwrite snapshot kosong perlu diuji pada build terbaru.
+- Bukti R1–R11 dan gelombang 1–6 di bawah merupakan riwayat audit sebelumnya,
+  bukan status lulus untuk build saat ini. Bukti final wajib diulang setelah
+  feature freeze; lihat [release checklist](docs/RELEASE_CHECKLIST_v1.0.0.md).
+
+## Riwayat audit sebelumnya (Oktober–November 2026)
 
 ### Perubahan pasca-audit (19–21 Nov 2026)
 
@@ -121,7 +160,7 @@
 
 ---
 
-## Kesiapan release v1.0.0 — audit 10 Nov 2026, diperbarui 23 Nov 2026
+## Kesiapan release v1.0.0 — snapshot historis 23 Nov 2026
 
 **Keputusan: BELUM siap untuk Google Play Production.** Fitur inti dan arsitektur sudah cukup baik untuk kandidat v1.0.0, tetapi release belum memenuhi gate teknis, pengujian perangkat, dan persyaratan publikasi. Build debug/internal QA boleh dilanjutkan; tag final `v1.0.0` baru dibuat setelah seluruh item P0 di bawah lulus.
 
@@ -139,7 +178,7 @@
 | R10 | P1        | ⏳ **Uji aksesibilitas perangkat belum dilakukan.**                 | Beberapa dekorasi sudah diperbaiki lewat lint, tetapi belum ada uji TalkBack, font besar, contrast, dan touch target di perangkat. | Jalankan smoke test accessibility pada font scale 1.0× dan 2.0×, TalkBack, serta mode gelap bila didukung; perbaiki clipping, fokus, label, contrast, dan target sentuh. |
 | R11 | P1        | 🟡 **RC 1.0.0 disiapkan; tag final belum.**                        | 21 Nov 2026: signed AAB release/staging, checksum, changelog, dan checklist `docs/RELEASE_CHECKLIST_v1.0.0.md` tersedia; 60 unit test dan CI [`44505218192`](https://github.com/algokelvin-373/MoneyApp/actions/runs/44505218192) hijau. R7 physical smoke test lulus 23 Nov 2026. Tag `v1.0.0` belum dibuat. | Selesaikan smoke APK release emulator API 36, R8/R10, dan keputusan R9; freeze commit, rebuild AAB final, perbarui checksum/changelog, lalu tag `v1.0.0` setelah seluruh release gate hijau. |
 
-### Definition of Done v1.0.0
+### Definition of Done — snapshot historis 23 Nov 2026 (bukan checklist final)
 
 - [x] R1, R2, R3, dan R4 selesai serta sudah di-push.
 - [x] R3: 5 instrumentation test lulus pada API 27 dan API 36 (CI [`44505218192`](https://github.com/algokelvin-373/MoneyApp/actions/runs/44505218192)).
@@ -286,4 +325,4 @@
 | `stateIn` + `flatMapLatest` | Alur data reaktif bersih, tanpa `LiveData`                                                                                                                         |
 | Manifest Activity           | `exported` & `parentActivityName` sudah benar; `local.properties`/`.gradle` sudah di-ignore                                                                        |
 
-> Catatan: `moneylife_app_android` sudah **build sukses** — tidak ada blocker kompilasi seperti pada `money_app_android`. Semua temuan di atas adalah perbaikan kualitas/ketepatan data, bukan perbaikan build.
+> Catatan historis: hasil build pada audit lama tidak menjamin build terbaru lulus. Gunakan CI pada commit terbaru dan release checklist untuk keputusan rilis.
