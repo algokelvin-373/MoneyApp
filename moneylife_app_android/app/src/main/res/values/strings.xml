@@ -195,4 +195,12 @@
     <string name="onboarding_next">Lanjut</string>
     <string name="onboarding_skip">Lewati panduan</string>
     <string name="onboarding_restore_hint">Pernah menggunakan MoneyLife? Pulihkan backup CSV sebelum mengatur budget baru.</string>
+    <string name="settings_budget_presets">Pilih Nominal Budget</string>
+    <string name="settings_notification_disabled">Status: notifikasi dinonaktifkan.</string>
+    <string name="settings_notification_blocked">Status: izin notifikasi diblokir di Android.</string>
+    <string name="settings_notification_active">Status: notifikasi aktif dan diizinkan.</string>
+    <string name="settings_notification_settings">Pengaturan Notifikasi Android</string>
+    <string name="settings_backup_confirm">Backup baru akan menggantikan file backup MoneyLife sebelumnya di Downloads. Lanjutkan?</string>
+    <string name="settings_backup_unavailable">Status backup tidak dapat diperiksa. Coba perbarui kembali.</string>
+    <string name="settings_backup_refresh">Perbarui Status Backup</string>
 </resources>
