@@ -28,7 +28,7 @@ perbaikan aplikasi; AAB historis tidak mewakili baseline saat ini.
 
 ```bash
 cd moneylife_app_android
-MONEYLIFE_SIGNING_PROPERTIES=<path-ke-signing.properties> \
+MONEYLIFE_SIGNING_PROPERTIES="/path/ke/signing.properties" \
   ./gradlew :app:testDebugUnitTest :app:ktlintCheck \
   :app:lintDebug :app:lintRelease :app:assembleDebugAndroidTest \
   :app:bundleRelease :app:bundleStaging :app:assembleStaging
@@ -41,6 +41,7 @@ sha256sum app/build/outputs/bundle/release/app-release.aab
 sha256sum app/build/outputs/bundle/staging/app-staging.aab
 ```
 
+Ganti `/path/ke/signing.properties` dengan lokasi file signing yang aman.
 Keystore dan `signing.properties` disimpan di `.vault/moneylife-release/` dan
 tidak masuk Git. Jangan pernah menyalin isi password ke dokumen ini.
 
