@@ -203,4 +203,17 @@
     <string name="settings_backup_confirm">Backup baru akan menggantikan file backup MoneyLife sebelumnya di Downloads. Lanjutkan?</string>
     <string name="settings_backup_unavailable">Status backup tidak dapat diperiksa. Coba perbarui kembali.</string>
     <string name="settings_backup_refresh">Perbarui Status Backup</string>
+    <string name="history_search_action">Cari Riwayat Transaksi</string>
+    <string name="history_search_hint">Cari catatan transaksi</string>
+    <string name="history_all_categories">Semua kategori</string>
+    <string name="history_category_format">Kategori: %1$s</string>
+    <string name="history_from">Dari tanggal</string>
+    <string name="history_to">Sampai tanggal</string>
+    <string name="history_from_format">Dari: %1$s</string>
+    <string name="history_to_format">Sampai: %1$s</string>
+    <string name="history_reset">Reset Filter</string>
+    <string name="history_count_format">%1$d transaksi</string>
+    <string name="history_empty">Tidak ada transaksi yang sesuai dengan filter.</string>
+    <string name="history_error">Riwayat gagal dimuat. Ubah filter atau buka kembali halaman.</string>
+    <string name="history_row_date">%1$s · %2$s</string>
 </resources>

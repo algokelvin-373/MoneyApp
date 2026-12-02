@@ -10,6 +10,12 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ExpenseDao {
+    @Query("SELECT * FROM expenses WHERE dateKey BETWEEN :from AND :to ORDER BY dateKey DESC, createdAt DESC, id DESC")
+    fun observeHistory(
+        from: String,
+        to: String,
+    ): Flow<List<ExpenseEntity>>
+
     @Query("SELECT * FROM expenses WHERE dateKey = :dateKey ORDER BY createdAt DESC")
     fun observeByDate(dateKey: String): Flow<List<ExpenseEntity>>
 

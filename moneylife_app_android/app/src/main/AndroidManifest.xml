@@ -24,6 +24,11 @@
             android:parentActivityName=".presentation.home.MainActivity" />
 
         <activity
+            android:name=".presentation.history.TransactionHistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".presentation.home.MainActivity" />
+
+        <activity
             android:name=".presentation.summary.MonthlySummaryActivity"
             android:exported="false"
             android:parentActivityName=".presentation.home.MainActivity" />
