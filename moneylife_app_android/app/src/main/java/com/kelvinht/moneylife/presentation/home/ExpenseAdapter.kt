@@ -64,9 +64,19 @@ class ExpenseAdapter(
             }
 
             binding.buttonEdit.contentDescription =
-                context.getString(R.string.a11y_edit_transaction, binding.textCategory.text, binding.textAmount.text, binding.textTime.text)
+                context.getString(
+                    R.string.a11y_edit_transaction,
+                    binding.textCategory.text,
+                    binding.textAmount.text,
+                    binding.textTime.text,
+                )
             binding.buttonDelete.contentDescription =
-                context.getString(R.string.a11y_delete_transaction, binding.textCategory.text, binding.textAmount.text, binding.textTime.text)
+                context.getString(
+                    R.string.a11y_delete_transaction,
+                    binding.textCategory.text,
+                    binding.textAmount.text,
+                    binding.textTime.text,
+                )
             binding.buttonEdit.setOnClickListener { onEditClick(item) }
             binding.buttonDelete.setOnClickListener { onDeleteClick(item) }
         }
