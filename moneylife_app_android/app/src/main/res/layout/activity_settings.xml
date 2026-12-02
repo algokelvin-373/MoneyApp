@@ -45,12 +45,21 @@
             android:textColor="@color/textSecondary"
             android:textSize="16sp" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonBudgetPresets"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/settings_budget_presets" />
+
         <EditText
             android:id="@+id/inputDailyLimit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:autofillHints=""
+            android:importantForAutofill="no"
             android:hint="@string/custom_limit_hint"
             android:inputType="number"
             android:maxLines="1"
@@ -79,6 +88,25 @@
             android:layout_height="wrap_content"
             android:minHeight="48dp"
             android:text="@string/settings_reminder_enabled" />
+
+        <TextView
+            android:id="@+id/textNotificationStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/settings_notification_disabled"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonNotificationSettings"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/settings_notification_settings" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonReminderTime"
@@ -138,6 +166,23 @@
             android:text="@string/settings_backup_not_found"
             android:textColor="@color/textSecondary"
             android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonRefreshBackup"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/settings_backup_refresh" />
+
+        <ProgressBar
+            android:id="@+id/progressDataOperation"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/csv_backup_processing"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonPrivacy"

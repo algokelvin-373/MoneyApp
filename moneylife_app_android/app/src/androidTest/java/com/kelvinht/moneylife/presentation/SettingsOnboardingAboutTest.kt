@@ -17,6 +17,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kelvinht.moneylife.BuildConfig
 import com.kelvinht.moneylife.R
+import com.kelvinht.moneylife.core.format.RupiahFormatter
 import com.kelvinht.moneylife.data.preferences.AppPreferences
 import com.kelvinht.moneylife.domain.model.ReminderSettings
 import com.kelvinht.moneylife.presentation.onboarding.OnboardingActivity
@@ -106,6 +107,25 @@ class SettingsOnboardingAboutTest {
             assertFalse(preferences.reminderSettings().enabled)
             scenario.recreate()
             assertEquals(LocalTime.of(19, 15), preferences.reminderSettings().time)
+        }
+    }
+
+    @Test
+    fun settingsPresetFillsBudgetWithoutSaving() {
+        ActivityScenario.launch(SettingsActivity::class.java).use {
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            onView(withId(R.id.buttonBudgetPresets)).perform(scrollTo(), click())
+            onView(withText(RupiahFormatter.format(150_000L))).perform(click())
+            onView(withId(R.id.inputDailyLimit)).check(matches(withText("150000")))
+        }
+    }
+
+    @Test
+    fun settingsShowsDisabledNotificationStatus() {
+        ActivityScenario.launch(SettingsActivity::class.java).use {
+            onView(withId(R.id.textNotificationStatus)).perform(scrollTo())
+                .check(matches(withText(R.string.settings_notification_disabled)))
+            onView(withId(R.id.buttonNotificationSettings)).perform(scrollTo()).check(matches(isDisplayed()))
         }
     }
 

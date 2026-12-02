@@ -12,6 +12,8 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Added
 
+- ML-005: pilihan preset/custom budget, status izin notifikasi Android, konfirmasi backup, refresh status backup, dan penguncian operasi data yang sedang berjalan.
+
 - ML-004: onboarding tiga langkah dengan navigasi kembali, pilihan lewati, pemulihan backup sebelum mengatur budget, dan pemulihan draft saat rotasi layar.
 
 - Onboarding satu kali dengan pengaturan budget awal opsional.

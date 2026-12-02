@@ -72,8 +72,8 @@ class DailyExpenseAlarmRescheduleReceiver : BroadcastReceiver() {
     }
 }
 
-private object DailyExpenseNotifier {
-    private const val CHANNEL_ID = "daily_expense_summary"
+internal object DailyExpenseNotifier {
+    const val CHANNEL_ID = "daily_expense_summary"
     private const val CHANNEL_NAME = "Ringkasan pengeluaran harian"
 
     fun show(
