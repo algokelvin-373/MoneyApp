@@ -8,7 +8,21 @@
 > **Status R6 (21 Nov 2026):** CI run [`44505218192`](https://github.com/algokelvin-373/MoneyApp/actions/runs/44505218192) **hijau** untuk `verify`, `Instrumentation API 27`, dan `Instrumentation API 36`. `bundleRelease`, `bundleStaging` (R8 + `shrinkResources`), dan 5 instrumentation test menjadi release gate di setiap push/PR.
 > **Status R7 (23 Nov 2026):** APK release signed `1.0.0` lulus physical smoke test pada TECNO KJ5n / Android 13 (API 33): clean install, tambah/hapus transaksi, tanggal lampau, rotasi dan process recreation, restart, rollover nyata 30 Nov→1 Des, batas Rp100.000 dan >Rp100.000, migrasi Room v1→v2, serta uninstall/reinstall. Detail: `docs/R7_PHYSICAL_SMOKE_TEST.md`.
 
-## Status terkini — audit dokumentasi 2 Desember 2026
+## Status terkini — audit Feature Freeze 3 Desember 2026
+
+Baseline `77a009e` pada staging (PR #36). Semua ML-001–ML-008 sudah
+merged. [CI staging 46867565291](https://github.com/algokelvin-373/MoneyApp/actions/runs/46867565291)
+sukses pada build/lint/test dan instrumentation API 27/36; signing final
+belum diverifikasi. ML-001 sudah mengikuti saldo akumulatif sampai tanggal
+terpilih. CI PR ML-002 historis gagal resolusi KSP di API 36; staging
+terbaru hijau, tetapi UAT backup/restore tetap wajib.
+
+Keputusan: GO untuk ML-009 dengan scope di
+[Feature Freeze](docs/FEATURE_FREEZE_v1.0.0.md). Status ML-009 selesai hanya
+setelah CI push dan PR commit terbaru sukses serta PR merged. Validasi
+ML-010/ML-011, bug fix dan persiapan rilis tetap terbuka.
+
+## Audit historis — dokumentasi 2 Desember 2026
 
 Baseline source `7fc79ac` pada `staging` mencakup merge PR #34.
 CI push dan PR ML-007 pada `dc4f8e1` berhasil

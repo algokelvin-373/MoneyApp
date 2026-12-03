@@ -5,6 +5,14 @@ membangun tabungan tanpa akun atau server. Menggunakan Kotlin, XML Views,
 ViewBinding, Clean Architecture, MVVM, Repository Pattern, dan Room.
 Tidak menggunakan Jetpack Compose.
 
+## Feature Freeze v1.0.0
+
+Scope dan aturan perubahan pasca-freeze mengikuti
+[ML-009 — Feature Freeze](docs/FEATURE_FREEZE_v1.0.0.md).
+Kebijakan berlaku setelah PR ML-009 merged dengan CI sukses. Bug fix,
+pengujian dan dokumentasi tetap boleh dilakukan melalui feature/bugfix branch
+dan PR; tidak ada Code Freeze atau penguncian staging.
+
 ## Fitur
 
 - **Onboarding:** tiga langkah pengenalan, budget awal opsional, panduan
