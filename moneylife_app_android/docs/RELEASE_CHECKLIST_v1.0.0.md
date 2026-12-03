@@ -82,8 +82,8 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 | Gate | Status | Tindakan |
 | --- | --- | --- |
 | ML-001 | Merged; CI sukses | UAT akumulasi sejak awal bulan hingga tanggal terpilih, rollover, edit/hapus, dan total bulan final. |
-| ML-009 | Scope ditetapkan; CI/merge gate | [Feature Freeze](FEATURE_FREEZE_v1.0.0.md); status DONE setelah CI push/PR sukses dan PR merged. |
-| ML-010 / R1, R3, R4, R6 | Terbuka untuk build final | Regression, unit test, lint, R8/build dan instrumentation API 27/36 pada commit final. |
+| ML-009 | Merged; CI sukses | [Feature Freeze](FEATURE_FREEZE_v1.0.0.md), PR [#37](https://github.com/algokelvin-373/MoneyApp/pull/37). Scope terkunci; bugfix tetap diizinkan. |
+| ML-010 / R1, R3, R4, R6 | Regression gate; CI/merge diperlukan | [ML-010 regression matrix](ML-010_REGRESSION_TESTING.md); CI push dan PR terbaru wajib hijau. Temuan integritas savings CSV perlu ditindaklanjuti; UAT fisik tetap terbuka. |
 | ML-011 / R7 | Bukti historis | Ulangi smoke/UAT perangkat fisik; TECNO KJ5n/API 33 lulus 23 Nov 2026 untuk build lama. Uji juga release APK API 36. |
 | ML-011 / R9 | Implementasi tersedia | Validasi backup dan restore CSV setelah reinstall, file rusak, ekspor laporan, dan disclosure. |
 | ML-011 / R10 | Implementasi tersedia | Uji manual TalkBack, font 100%/200%, layout, contrast dan touch target. |
