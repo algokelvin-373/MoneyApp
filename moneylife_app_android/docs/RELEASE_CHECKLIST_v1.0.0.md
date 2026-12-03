@@ -3,11 +3,13 @@
 Status: **belum siap rilis final; signed RC lama bukan build terbaru.**
 Tag final dan submission Play Console belum terverifikasi.
 
-Audit dokumentasi: 2 Desember 2026 · Branch: `staging` · Baseline: `7fc79ac`
-(Merge PR #34). Tanggal persiapan RC historis: 21 November 2026.
+Audit Feature Freeze: 3 Desember 2026 · Branch: `staging` · Baseline: `77a009e`
+(Merge PR #36). Tanggal persiapan RC historis: 21 November 2026.
 
-ML-008 hanya memperbarui dokumentasi. Jangan menggunakan checksum, jumlah test,
-atau hasil smoke RC lama untuk menyatakan build terbaru siap rilis.
+Scope v1.0.0 dan change control: [ML-009](FEATURE_FREEZE_v1.0.0.md).
+Berlaku setelah PR ML-009 merged dengan seluruh CI wajib sukses. Jangan
+menggunakan checksum, jumlah test, atau hasil smoke RC lama untuk menyatakan
+build terbaru siap rilis.
 
 ## Metadata build
 
@@ -71,17 +73,16 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 
 ## Bukti baseline dan gate yang masih terbuka
 
-- ML-007 PR [#34](https://github.com/algokelvin-373/MoneyApp/pull/34) merged ke
-  `7fc79ac`; CI push [46827972850](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827972850)
-  dan PR [46827981657](https://github.com/algokelvin-373/MoneyApp/actions/runs/46827981657)
-  pada `dc4f8e1` lulus.
-- CI staging [46846223479](https://github.com/algokelvin-373/MoneyApp/actions/runs/46846223479)
-  masih berjalan saat audit. Verifikasi ulang pada commit yang akan dirilis.
+- ML-001–ML-008 sudah merged pada baseline `77a009e`, termasuk PR
+  [#36](https://github.com/algokelvin-373/MoneyApp/pull/36) untuk akumulasi tabungan.
+- CI staging [46867565291](https://github.com/algokelvin-373/MoneyApp/actions/runs/46867565291)
+  lulus build, lint, unit test dan instrumentation API 27/36.
+  Verifikasi signed release bundle dilewati; ulangi seluruh gate pada build final.
 
 | Gate | Status | Tindakan |
 | --- | --- | --- |
-| ML-001 | Perbaikan terarah; CI dan UAT diperlukan | Validasi akumulasi sejak awal bulan hingga tanggal terpilih, rollover, edit/hapus, dan total bulan final. |
-| ML-009 | Terbuka | Feature freeze setelah semua blocker scope v1.0.0 ditinjau. |
+| ML-001 | Merged; CI sukses | UAT akumulasi sejak awal bulan hingga tanggal terpilih, rollover, edit/hapus, dan total bulan final. |
+| ML-009 | Scope ditetapkan; CI/merge gate | [Feature Freeze](FEATURE_FREEZE_v1.0.0.md); status DONE setelah CI push/PR sukses dan PR merged. |
 | ML-010 / R1, R3, R4, R6 | Terbuka untuk build final | Regression, unit test, lint, R8/build dan instrumentation API 27/36 pada commit final. |
 | ML-011 / R7 | Bukti historis | Ulangi smoke/UAT perangkat fisik; TECNO KJ5n/API 33 lulus 23 Nov 2026 untuk build lama. Uji juga release APK API 36. |
 | ML-011 / R9 | Implementasi tersedia | Validasi backup dan restore CSV setelah reinstall, file rusak, ekspor laporan, dan disclosure. |
@@ -108,7 +109,7 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 
 ## Prosedur tag final
 
-1. Selesaikan blocker ML-001 dan gate ML-009–ML-014, termasuk pengujian
+1. Selesaikan gate ML-009–ML-014, termasuk pengujian
    fisik build terbaru, smoke release API 36, backup/restore, accessibility,
    dan persiapan Play Console. Bukti R7 lama tidak menggantikan UAT terbaru.
 2. Freeze commit release dan pastikan working tree bersih.

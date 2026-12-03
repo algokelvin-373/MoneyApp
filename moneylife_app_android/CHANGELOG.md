@@ -38,6 +38,10 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Changed
 
+- ML-009: baseline scope v1.0.0, daftar fitur yang ditunda, aturan perubahan
+  pasca-freeze, dan gate regression/UAT dicatat pada
+  [Feature Freeze](docs/FEATURE_FREEZE_v1.0.0.md). Tidak mengubah kode aplikasi.
+
 - Menambahkan aturan eksplisit agar database dan preferensi MoneyLife tidak ikut
   backup cloud maupun transfer perangkat, serta memperluas perlindungan file
   credential lokal.
