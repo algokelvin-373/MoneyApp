@@ -21,7 +21,6 @@ import com.kelvinht.moneylife.domain.model.ExpenseCategory
 import com.kelvinht.moneylife.domain.model.TransactionHistoryFilter
 import com.kelvinht.moneylife.presentation.addedit.AddExpenseActivity
 import com.kelvinht.moneylife.presentation.common.toStyle
-import com.kelvinht.moneylife.presentation.home.ExpenseAdapter
 import com.kelvinht.moneylife.presentation.home.ExpenseUiModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -30,7 +29,7 @@ import java.time.LocalDate
 class TransactionHistoryActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTransactionHistoryBinding
     private lateinit var viewModel: TransactionHistoryViewModel
-    private lateinit var adapter: ExpenseAdapter
+    private lateinit var adapter: HistoryExpenseAdapter
     private val container get() = (application as MoneyLifeApplication).container
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +43,7 @@ class TransactionHistoryActivity : AppCompatActivity() {
                 TransactionHistoryViewModelFactory(container.observeTransactionHistory, initialFilter),
             )[TransactionHistoryViewModel::class.java]
         adapter =
-            ExpenseAdapter(
+            HistoryExpenseAdapter(
                 onEditClick = { item ->
                     startActivity(
                         Intent(this, AddExpenseActivity::class.java)

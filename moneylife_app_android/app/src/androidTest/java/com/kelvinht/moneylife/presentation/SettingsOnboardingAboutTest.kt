@@ -11,18 +11,19 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isEnabled
+import androidx.test.espresso.matcher.ViewMatchers.isSelected
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.kelvinht.moneylife.BuildConfig
 import com.kelvinht.moneylife.R
-import com.kelvinht.moneylife.core.format.RupiahFormatter
 import com.kelvinht.moneylife.data.preferences.AppPreferences
 import com.kelvinht.moneylife.domain.model.ReminderSettings
 import com.kelvinht.moneylife.presentation.onboarding.OnboardingActivity
 import com.kelvinht.moneylife.presentation.settings.AboutActivity
 import com.kelvinht.moneylife.presentation.settings.SettingsActivity
+import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -114,9 +115,15 @@ class SettingsOnboardingAboutTest {
     fun settingsPresetFillsBudgetWithoutSaving() {
         ActivityScenario.launch(SettingsActivity::class.java).use {
             InstrumentationRegistry.getInstrumentation().waitForIdleSync()
-            onView(withId(R.id.buttonBudgetPresets)).perform(scrollTo(), click())
-            onView(withText(RupiahFormatter.format(150_000L))).perform(click())
+            onView(withId(R.id.buttonBudget150)).perform(scrollTo(), click())
+            onView(withId(R.id.buttonBudget150)).check(matches(isSelected()))
+            onView(withId(R.id.buttonBudget100)).check(matches(not(isSelected())))
             onView(withId(R.id.inputDailyLimit)).check(matches(withText("150000")))
+            onView(withId(R.id.inputDailyLimit)).perform(scrollTo(), replaceText("125000"), closeSoftKeyboard())
+            onView(withId(R.id.buttonBudget150)).check(matches(not(isSelected())))
+            onView(withId(R.id.buttonBudget200)).perform(scrollTo(), click())
+            onView(withId(R.id.inputDailyLimit)).check(matches(withText("200000")))
+            onView(withId(R.id.buttonBudget200)).check(matches(isSelected()))
         }
     }
 

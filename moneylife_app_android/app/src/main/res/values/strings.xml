@@ -222,4 +222,7 @@
     <string name="a11y_delete_transaction">Hapus transaksi %1$s, %2$s, %3$s</string>
     <string name="a11y_chart_empty">Grafik pengeluaran harian %1$s. Belum ada pengeluaran.</string>
     <string name="a11y_chart_summary">Grafik pengeluaran harian %1$s. %2$d hari dengan pengeluaran. Tertinggi tanggal %3$d, %4$s.</string>
+    <string name="ml012_budget_input_label">Nominal Batas Harian</string>
+    <string name="ml012_rupiah_prefix" translatable="false">Rp</string>
+    <string name="ml012_backup_status_title">Status Backup</string>
 </resources>

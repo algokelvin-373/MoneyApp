@@ -38,6 +38,11 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Changed
 
+- ML-012A: penyempurnaan Riwayat Transaksi dan Pengaturan berdasarkan
+  preview UI, termasuk kontras input, filter compact, kartu riwayat,
+  preset budget langsung dan section pengaturan. Alur bisnis tetap sama.
+  UAT retest dan REG-RISK-001 tetap terbuka.
+
 - ML-009: baseline scope v1.0.0, daftar fitur yang ditunda, aturan perubahan
   pasca-freeze, dan gate regression/UAT dicatat pada
   [Feature Freeze](docs/FEATURE_FREEZE_v1.0.0.md). Tidak mengubah kode aplikasi.

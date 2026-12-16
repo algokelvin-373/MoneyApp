@@ -1,204 +1,413 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:fillViewport="true">
-
+    android:background="@color/ml012Background"
+    android:orientation="vertical"
+    android:focusableInTouchMode="true">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <com.google.android.material.button.MaterialButton
+        android:minHeight="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageButton
             android:id="@+id/buttonBack"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/navigate_back" />
-
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
+            android:src="@drawable/ic_back_moneylife"
+            android:contentDescription="@string/navigate_back" />
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
             android:text="@string/settings_title"
-            android:textColor="@color/colorPrimaryDark"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_budget_title"
-            android:textColor="@color/colorPrimaryDark"
+            android:textColor="@color/onSurface"
             android:textSize="20sp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
             android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_budget_body"
-            android:textColor="@color/textSecondary"
-            android:textSize="16sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonBudgetPresets"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_budget_presets" />
-
-        <EditText
-            android:id="@+id/inputDailyLimit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:importantForAutofill="no"
-            android:hint="@string/custom_limit_hint"
-            android:inputType="number"
-            android:maxLines="1"
-            android:minHeight="48dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonSaveLimit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/save_limit" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_reminder_title"
-            android:textColor="@color/colorPrimaryDark"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/switchReminder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="@string/settings_reminder_enabled" />
-
-        <TextView
-            android:id="@+id/textNotificationStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:accessibilityLiveRegion="polite"
-            android:text="@string/settings_notification_disabled"
-            android:textColor="@color/textSecondary"
-            android:textSize="14sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonNotificationSettings"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_notification_settings" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonReminderTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_reminder_time" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_reminder_body"
-            android:textColor="@color/textSecondary"
-            android:textSize="16sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_data_title"
-            android:textColor="@color/colorPrimaryDark"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/settings_backup_body"
-            android:textColor="@color/textSecondary"
-            android:textSize="16sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonBackup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_backup" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonRestore"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_restore" />
-
-        <TextView
-            android:id="@+id/textBackupStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:accessibilityLiveRegion="polite"
-            android:text="@string/settings_backup_not_found"
-            android:textColor="@color/textSecondary"
-            android:textSize="14sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonRefreshBackup"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/settings_backup_refresh" />
-
-        <ProgressBar
-            android:id="@+id/progressDataOperation"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_gravity="center_horizontal"
-            android:contentDescription="@string/csv_backup_processing"
-            android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonPrivacy"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/privacy_policy" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonAbout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:minHeight="48dp"
-            android:text="@string/about_title" />
-
     </LinearLayout>
-</ScrollView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ml012Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ml012_ic_wallet"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/ml012_heading_background"
+                            android:padding="8dp" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_budget_title"
+                            android:textColor="@color/onSurface"
+                            android:textSize="20sp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_budget_body"
+                        android:textColor="@color/ml012Muted"
+                        android:textSize="15sp"
+                        android:layout_marginTop="12dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_budget_presets"
+                        android:textColor="@color/onSurface"
+                        android:textSize="15sp"
+                        android:layout_marginTop="16dp"
+                        android:textStyle="bold" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonBudget50"
+                            style="@style/Ml012Preset"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_limit_option_50k"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonBudget100"
+                            style="@style/Ml012Preset"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_limit_option_100k"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonBudget150"
+                            style="@style/Ml012Preset"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_limit_option_150k"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonBudget200"
+                            style="@style/Ml012Preset"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_limit_option_200k"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ml012_budget_input_label"
+                        android:textColor="@color/onSurface"
+                        android:textSize="15sp"
+                        android:labelFor="@id/inputDailyLimit"
+                        android:layout_marginTop="16dp"
+                        android:textStyle="bold" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:background="@drawable/ml012_input_background"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ml012_rupiah_prefix"
+                            android:textColor="@color/ml012Primary"
+                            android:textSize="16sp"
+                            android:paddingStart="12dp"
+                            android:textStyle="bold"
+                            android:importantForAccessibility="no" />
+                        <EditText
+                            android:id="@+id/inputDailyLimit"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
+                            android:hint="@string/custom_limit_hint"
+                            android:inputType="number"
+                            android:textSize="20sp"
+                            android:importantForAutofill="no"
+                            android:maxLines="1"
+                            android:minHeight="@dimen/min_touch_target"
+                            android:textColor="@color/onSurface"
+                            android:textColorHint="@color/ml012Hint" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonSaveLimit"
+                        style="@style/Ml012PrimaryButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/save_limit"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ml012Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ml012_ic_bell"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/ml012_heading_background"
+                            android:padding="8dp" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_reminder_title"
+                            android:textColor="@color/onSurface"
+                            android:textSize="20sp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchReminder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:minHeight="@dimen/min_touch_target"
+                        android:text="@string/settings_reminder_enabled"
+                        android:textColor="@color/ml012_control_text"
+                        android:textSize="16sp"
+                        app:trackTint="@color/ml012_switch_track"
+                        app:thumbTint="@color/surface" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_notification_disabled"
+                        android:textColor="@color/ml012Muted"
+                        android:textSize="14sp"
+                        android:id="@+id/textNotificationStatus"
+                        android:accessibilityLiveRegion="polite"
+                        android:layout_marginBottom="8dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ml012Border"
+                        android:importantForAccessibility="no" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonNotificationSettings"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_notification_settings"
+                        android:drawableStart="@drawable/ml012_ic_sliders" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ml012Border"
+                        android:importantForAccessibility="no" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonReminderTime"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_reminder_time"
+                        android:drawableStart="@drawable/ml012_ic_clock" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_reminder_body"
+                        android:textColor="@color/ml012Muted"
+                        android:textSize="15sp"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ml012Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ml012_ic_shield"
+                            android:importantForAccessibility="no"
+                            android:background="@drawable/ml012_heading_background"
+                            android:padding="8dp" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_data_title"
+                            android:textColor="@color/onSurface"
+                            android:textSize="20sp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/ml012_info_background"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ml012_ic_info"
+                            android:importantForAccessibility="no" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_backup_body"
+                            android:textColor="@color/ml012Muted"
+                            android:textSize="14sp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/ml012_status_background"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ml012_backup_status_title"
+                            android:textColor="@color/onSurface"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_backup_not_found"
+                            android:textColor="@color/onSurface"
+                            android:textSize="15sp"
+                            android:id="@+id/textBackupStatus"
+                            android:layout_marginTop="4dp"
+                            android:accessibilityLiveRegion="polite" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonRefreshBackup"
+                            style="@style/Ml012Filter"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_backup_refresh"
+                            android:layout_marginTop="12dp" />
+                    </LinearLayout>
+                    <ProgressBar
+                        android:id="@+id/progressDataOperation"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center_horizontal"
+                        android:contentDescription="@string/csv_backup_processing"
+                        android:visibility="gone" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonBackup"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_backup"
+                        android:drawableStart="@drawable/ml012_ic_cloud" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ml012Border"
+                        android:importantForAccessibility="no" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonRestore"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_restore"
+                        android:drawableStart="@drawable/ml012_ic_restore" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ml012Border"
+                        android:importantForAccessibility="no" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonPrivacy"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/privacy_policy"
+                        android:drawableStart="@drawable/ml012_ic_lock" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/ml012Border"
+                        android:importantForAccessibility="no" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/buttonAbout"
+                        style="@style/Ml012SettingRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/about_title"
+                        android:drawableStart="@drawable/ml012_ic_info" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
