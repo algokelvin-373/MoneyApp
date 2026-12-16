@@ -321,12 +321,17 @@ class CsvBackupManager(
         require(expenses.isNotEmpty() || savings.isNotEmpty() || states.isNotEmpty()) {
             "File CSV tidak berisi data MoneyLife"
         }
+        val expensesByDate = expenses.groupBy { it.dateKey }
         dailyRecords.forEach { (dateKey, summary) ->
-            val actualSpent =
-                expenses.asSequence()
-                    .filter { it.dateKey == dateKey && it.category != ExpenseCategory.TABUNGAN.name }
-                    .sumOf { it.amount }
-            require(summary.second == actualSpent) { "Total pengeluaran tidak sesuai untuk $dateKey" }
+            val dailyExpenses = expensesByDate[dateKey].orEmpty()
+            BackupDailyTotals.validate(
+                dateKey = dateKey,
+                limit = summary.first,
+                recordedSpent = summary.second,
+                recordedSavings = savings[dateKey]?.amount,
+                spending = dailyExpenses.asSequence().filter { it.category != ExpenseCategory.TABUNGAN.name }.map { it.amount },
+                manualSavings = dailyExpenses.asSequence().filter { it.category == ExpenseCategory.TABUNGAN.name }.map { it.amount },
+            )
         }
 
         database.withTransaction {

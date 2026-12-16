@@ -118,6 +118,54 @@ class BackupRegressionTest {
         }
 
     @Test
+    fun inconsistentSettledSavingsAreRejectedBeforeAnyDatabaseWrite() =
+        runBlocking {
+            withDatabase { database, manager ->
+                val original = AppStateEntity("daily_limit", "100000")
+                database.savingsDao().saveState(original)
+                listOf("999999", "40000", "0").forEach { invalidSavings ->
+                    val rows =
+                        fixture().map { row ->
+                            if (row[0] == "DAILY" && row[1] == "2020-01-30") {
+                                row.toMutableList().apply { this[10] = invalidSavings }
+                            } else {
+                                row
+                            }
+                        }
+                    val failure = runCatching { restore(manager, rows) }.exceptionOrNull()
+                    assertTrue(failure is IllegalArgumentException)
+                    assertTrue(failure?.message.orEmpty().contains("Tabungan tidak sesuai"))
+                    assertTrue(database.expenseDao().getAll().isEmpty())
+                    assertTrue(database.savingsDao().getAllDailySavings().isEmpty())
+                    assertEquals(listOf(original), database.savingsDao().getAllStates())
+                }
+            }
+        }
+
+    @Test
+    fun blankSavingsRemainUnsettledAndValidSettledZeroIsRestored() =
+        runBlocking {
+            withDatabase { database, manager ->
+                val rows =
+                    listOf(
+                        fixture().first(),
+                        expense("2020-01-30", "1", "MAKAN", "110000", "Over limit"),
+                        expense("2020-01-31", "2", "TABUNGAN", "20000", "Manual"),
+                        daily("2020-01-30", "100000", "110000", "0", "0"),
+                        daily("2020-01-31", "100000", "0", "100000", ""),
+                        state("daily_limit", "100000"),
+                        state("last_active_date", "2020-01-31"),
+                    )
+                assertEquals(2, restore(manager, rows))
+                val savings = database.savingsDao().getAllDailySavings()
+                assertEquals(1, savings.size)
+                assertEquals("2020-01-30", savings.single().dateKey)
+                assertEquals(0L, savings.single().amount)
+                assertEquals(2, database.expenseDao().getAll().size)
+            }
+        }
+
+    @Test
     fun initializedMetadataIsNotUserDataButCustomBudgetIs() =
         runBlocking {
             withDatabase { database, manager ->

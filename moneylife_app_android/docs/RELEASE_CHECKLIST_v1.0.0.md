@@ -87,7 +87,7 @@ lokal; Play App Signing tetap wajib diaktifkan saat upload ke Play Console.
 | ML-011 / R7 | Bukti historis | Ulangi smoke/UAT perangkat fisik; TECNO KJ5n/API 33 lulus 23 Nov 2026 untuk build lama. Uji juga release APK API 36. |
 | ML-011 / R9 | Implementasi tersedia | Validasi backup dan restore CSV setelah reinstall, file rusak, ekspor laporan, dan disclosure. |
 | ML-011 / R10 | Implementasi tersedia | Uji manual TalkBack, font 100%/200%, layout, contrast dan touch target. |
-| ML-012 | Terbuka | Selesaikan temuan kritis UAT. |
+| ML-012 | Perbaikan; CI dan retest terbuka | [UI Refinement](ML-012_UI_REFINEMENT.md), [CSV Integrity / REG-RISK-001](ML-012_CSV_INTEGRITY.md). UAT terbaru wajib sebelum release. |
 | ML-013 / R2 | Bukti historis | Build signed APK/AAB final, verifikasi signature dan checksum baru; verifikasi backup upload key. |
 | ML-014 / R5, R8 | Terbuka | Verifikasi URL privacy terbaru tanpa login, submit Data Safety, App content, store listing, testers, dan konfigurasi track. |
 | ML-015 / R11 | Terbuka | Review readiness, persetujuan rilis, tag final setelah seluruh gate terpenuhi. |
