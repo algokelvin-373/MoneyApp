@@ -76,6 +76,11 @@ Semua perubahan penting pada MoneyLife Android dicatat di sini. Format mengikuti
 
 ### Fixed
 
+- ML-012B / REG-RISK-001: restore CSV memvalidasi tabungan settled terhadap
+  sisa budget dan transaksi Tabungan manual sebelum database ditulis.
+  Nilai tabungan kosong tetap berarti belum settled; format CSV tidak berubah.
+  Retest fisik UAT-016 dan round trip backup/restore masih diperlukan.
+
 - ML-001: saldo Home dibatasi hingga tanggal terpilih dalam bulan yang sama;
   tabungan manual hari berjalan ditambahkan tanpa menghitung sisa budget
   yang belum final. Ringkasan bulan berjalan menggunakan cutoff settled yang

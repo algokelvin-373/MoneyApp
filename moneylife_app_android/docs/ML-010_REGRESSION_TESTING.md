@@ -80,3 +80,12 @@ The fixture exercises restore, not an actual export/uninstall/reinstall round tr
   and investigated before release. ML-011 can execute UAT once ML-010
   regression gate is green; ML-012 handles confirmed defects.
 - No release approval or final tag from this task.
+
+## 6. Follow-up ML-012B — REG-RISK-001
+
+The finding above is historical. The corrective implementation checks each
+nonblank DAILY savings value against max(daily limit - actual spending, 0)
+plus the sum of TABUNGAN transactions on the same date before the database
+transaction. Invalid or overflowing totals are rejected. Blank savings stays
+unsettled. See [ML-012B](ML-012_CSV_INTEGRITY.md) for regression and retest gates.
+Final resolution requires latest CI and physical UAT-016; not yet accepted.

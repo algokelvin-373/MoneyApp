@@ -94,3 +94,15 @@ production code in this UAT PR. Track verified defects for ML-012.
 - Update this document with actual results before closing ML-011. PR CI
   remains required; green CI alone does not establish physical acceptance.
 - No final release approval or tag at this stage.
+
+## 5. Retest follow-up — ML-012B
+
+After merging the corrective implementation in
+[ML-012B](ML-012_CSV_INTEGRITY.md), execute UAT-013 through UAT-016 again
+using the new staging APK and isolated synthetic data. UAT-016 must reject
+the inconsistent nonnegative settled savings field and preserve all original
+local state. Verify a correct settled value, a valid zero and an unsettled
+blank value. Reconcile Home and Monthly Summary after valid restore.
+Preserve earlier evidence; do not claim the retest passed without actual
+device evidence. Revalidate the remaining UI cases in
+[ML-012A](ML-012_UI_REFINEMENT.md).
