@@ -16,7 +16,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.kelvinht.moneylife.MoneyLifeApplication
 import com.kelvinht.moneylife.R
@@ -63,7 +65,9 @@ class SettingsActivity : AppCompatActivity() {
         limitReady = savedInstanceState != null
         renderDataControls()
         if (savedInstanceState == null) loadCurrentLimit()
-        binding.buttonBudgetPresets.setOnClickListener { chooseBudgetPreset() }
+        bindBudgetPresets()
+        binding.inputDailyLimit.doAfterTextChanged { renderBudgetSelection() }
+        renderBudgetSelection()
         binding.buttonSaveLimit.setOnClickListener { saveLimit() }
         renderReminder()
         binding.switchReminder.setOnCheckedChangeListener { _, checked ->
@@ -119,26 +123,36 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun chooseBudgetPreset() {
-        val presets = DailyBudget.DAILY_LIMIT_OPTIONS
-        val labels = (presets.map { RupiahFormatter.format(it) } + getString(R.string.daily_limit_option_custom)).toTypedArray()
-        AlertDialog.Builder(this)
-            .setTitle(R.string.settings_budget_presets)
-            .setItems(labels) { _, index ->
-                if (index < presets.size) {
-                    binding.inputDailyLimit.setText(presets[index].toString())
-                } else {
-                    binding.inputDailyLimit.requestFocus()
-                }
+    private fun budgetButtons() =
+        listOf(
+            binding.buttonBudget50,
+            binding.buttonBudget100,
+            binding.buttonBudget150,
+            binding.buttonBudget200,
+        )
+
+    private fun bindBudgetPresets() {
+        budgetButtons().zip(DailyBudget.DAILY_LIMIT_OPTIONS).forEach { (button, limit) ->
+            button.text = RupiahFormatter.format(limit)
+            button.setOnClickListener {
+                binding.inputDailyLimit.setText(limit.toString())
                 binding.inputDailyLimit.error = null
             }
-            .show()
+        }
+    }
+
+    private fun renderBudgetSelection() {
+        val limit = SettingsPolicy.parseLimit(binding.inputDailyLimit.text.toString())
+        budgetButtons().zip(DailyBudget.DAILY_LIMIT_OPTIONS).forEach { (button, preset) ->
+            button.isSelected = limit == preset
+            ViewCompat.setStateDescription(button, if (button.isSelected) getString(R.string.a11y_selected) else null)
+        }
     }
 
     private fun renderDataControls() {
         val editable = limitReady && !dataBusy
         binding.inputDailyLimit.isEnabled = editable
-        binding.buttonBudgetPresets.isEnabled = editable
+        budgetButtons().forEach { it.isEnabled = editable }
         binding.buttonSaveLimit.isEnabled = editable
         binding.buttonBackup.isEnabled = !dataBusy
         binding.buttonRestore.isEnabled = !dataBusy

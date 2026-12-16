@@ -1,85 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@color/ml012Background"
     android:orientation="vertical"
-    android:padding="16dp">
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonHistoryBack"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+    android:focusableInTouchMode="true">
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/navigate_back" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/transaction_history_title"
-        android:textColor="@color/onSurface"
-        android:textSize="24sp"
-        android:textStyle="bold" />
-
+        android:minHeight="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageButton
+            android:id="@+id/buttonHistoryBack"
+            android:layout_width="@dimen/min_touch_target"
+            android:layout_height="@dimen/min_touch_target"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
+            android:src="@drawable/ic_back_moneylife"
+            android:contentDescription="@string/navigate_back" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/transaction_history_title"
+            android:textColor="@color/onSurface"
+            android:textSize="20sp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:textStyle="bold" />
+    </LinearLayout>
     <EditText
         android:id="@+id/inputHistorySearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/ml012_search_background"
+        android:drawableStart="@drawable/ml012_ic_search"
+        android:drawablePadding="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
         android:hint="@string/history_search_hint"
-        android:importantForAutofill="no"
         android:inputType="text"
+        android:textSize="16sp"
+        android:importantForAutofill="no"
         android:maxLines="1"
-        android:minHeight="48dp" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonHistoryCategory"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:minHeight="@dimen/min_touch_target"
+        android:textColor="@color/onSurface"
+        android:textColorHint="@color/ml012Hint" />
+    <HorizontalScrollView
+        android:id="@+id/historyFilterScroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/history_all_categories" />
-
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="4dp"
+        android:scrollbars="horizontal"
+        android:fadeScrollbars="false">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonHistoryCategory"
+                style="@style/Ml012Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_all_categories"
+                app:icon="@drawable/ml012_ic_down"
+                app:iconGravity="textEnd"
+                android:layout_marginEnd="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonHistoryFrom"
+                style="@style/Ml012Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_from"
+                app:icon="@drawable/ml012_ic_calendar"
+                android:layout_marginEnd="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonHistoryTo"
+                style="@style/Ml012Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/history_to"
+                app:icon="@drawable/ml012_ic_calendar" />
+        </LinearLayout>
+    </HorizontalScrollView>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonHistoryFrom"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+        <TextView
+            android:id="@+id/textHistoryCount"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="48dp"
-            android:text="@string/history_from" />
-
+            android:accessibilityLiveRegion="polite"
+            android:textColor="@color/ml012Muted"
+            android:textSize="14sp" />
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonHistoryTo"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
+            android:id="@+id/buttonHistoryReset"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="48dp"
-            android:text="@string/history_to" />
-
+            android:text="@string/history_reset"
+            android:minHeight="@dimen/min_touch_target"
+            android:minWidth="@dimen/min_touch_target"
+            android:textColor="@color/ml012Primary"
+            android:textAllCaps="false" />
     </LinearLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonHistoryReset"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/history_reset" />
-
-    <TextView
-        android:id="@+id/textHistoryCount"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:accessibilityLiveRegion="polite"
-        android:textColor="@color/textSecondary" />
-
     <ProgressBar
         android:id="@+id/progressHistory"
         android:layout_width="32dp"
@@ -87,32 +131,33 @@
         android:layout_gravity="center_horizontal"
         android:contentDescription="@string/csv_backup_processing"
         android:visibility="gone" />
-
     <TextView
-        android:id="@+id/textHistoryEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="16dp"
         android:text="@string/history_empty"
-        android:textColor="@color/textSecondary"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/textHistoryError"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:textColor="@color/ml012Muted"
+        android:textSize="15sp"
+        android:id="@+id/textHistoryEmpty"
         android:gravity="center"
         android:padding="16dp"
-        android:text="@string/history_error"
-        android:textColor="@color/textSecondary"
         android:visibility="gone" />
-
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/history_error"
+        android:textColor="@color/ml012Muted"
+        android:textSize="15sp"
+        android:id="@+id/textHistoryError"
+        android:gravity="center"
+        android:padding="16dp"
+        android:visibility="gone" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listHistory"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
         android:clipToPadding="false" />
-
 </LinearLayout>

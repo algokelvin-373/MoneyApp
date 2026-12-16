@@ -35,4 +35,21 @@
     <color name="category_tabungan">#0F766E</color>
 
     <color name="ic_launcher_background">#0F766E</color>
+    <color name="ml012Background">#F7F6FB</color>
+    <color name="ml012Primary">#0D654A</color>
+    <color name="ml012Muted">#465650</color>
+    <color name="ml012Hint">#586860</color>
+    <color name="ml012Border">#D6E0DA</color>
+    <color name="ml012ControlBorder">#7C8C84</color>
+    <color name="ml012Mint">#C5F5E1</color>
+    <color name="ml012Info">#EFF1FC</color>
+    <color name="ml012Disabled">#76847D</color>
+    <color name="ml012Blue">#DCE5FF</color>
+    <color name="ml012Lavender">#E1E4FF</color>
+    <color name="ml012Pink">#FFD8D4</color>
+    <color name="ml012Rose">#9C1227</color>
+    <color name="ml012Gold">#FCEBC1</color>
+    <color name="ml012Brown">#75400D</color>
+    <color name="ml012DarkBlue">#253A70</color>
+    <color name="ml012DeepMint">#87EFC4</color>
 </resources>

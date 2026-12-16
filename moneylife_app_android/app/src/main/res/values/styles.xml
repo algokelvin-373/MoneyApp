@@ -31,4 +31,61 @@
         <item name="android:textColor">@color/textSecondary</item>
         <item name="android:textSize">15sp</item>
     </style>
+
+    <style name="Ml012Card">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="strokeColor">@color/ml012Border</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Ml012Filter" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:minWidth">@dimen/min_touch_target</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ml012_control_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="backgroundTint">@color/surface</item>
+        <item name="cornerRadius">26dp</item>
+        <item name="strokeColor">@color/ml012ControlBorder</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="iconTint">@color/ml012Primary</item>
+    </style>
+
+    <style name="Ml012Preset" parent="Ml012Filter">
+        <item name="backgroundTint">@color/ml012_preset_fill</item>
+        <item name="strokeColor">@color/ml012_preset_stroke</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Ml012PrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+        <item name="backgroundTint">@color/ml012Primary</item>
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <style name="Ml012SettingRow" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:minWidth">@dimen/min_touch_target</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ml012_control_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:drawableTint">@color/ml012_control_text</item>
+        <item name="android:drawableEnd">@drawable/ml012_ic_chevron</item>
+    </style>
 </resources>
