@@ -171,11 +171,12 @@ class MainActivity : AppCompatActivity() {
             when (type) {
                 EntryType.DEPOSIT -> repository.deposit(asset.id, amount)
                 EntryType.WITHDRAW -> repository.withdraw(asset.id, amount)
-                EntryType.TRANSFER -> repository.transfer(
-                    asset.id,
-                    targets[form.selection.selectedItemPosition].id,
-                    amount,
-                )
+                EntryType.TRANSFER ->
+                    repository.transfer(
+                        asset.id,
+                        targets[form.selection.selectedItemPosition].id,
+                        amount,
+                    )
                 EntryType.OPENING -> error("Unexpected operation")
             }
         }
