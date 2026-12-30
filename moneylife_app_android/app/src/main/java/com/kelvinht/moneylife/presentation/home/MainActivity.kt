@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -393,6 +394,7 @@ class MainActivity : AppCompatActivity() {
             EditText(this).apply {
                 inputType = InputType.TYPE_CLASS_NUMBER
                 hint = getString(R.string.custom_limit_hint)
+                setTextColor(Color.BLACK)
                 setSingleLine(true)
                 viewModel.uiState.value.limit
                     .takeIf { it !in DailyBudget.DAILY_LIMIT_OPTIONS }

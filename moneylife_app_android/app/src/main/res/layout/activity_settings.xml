@@ -177,7 +177,7 @@
                             android:importantForAutofill="no"
                             android:maxLines="1"
                             android:minHeight="@dimen/min_touch_target"
-                            android:textColor="@color/onSurface"
+                            android:textColor="@android:color/black"
                             android:textColorHint="@color/ml012Hint" />
                     </LinearLayout>
                     <com.google.android.material.button.MaterialButton
