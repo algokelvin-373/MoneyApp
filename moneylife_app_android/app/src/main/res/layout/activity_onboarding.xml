@@ -108,7 +108,8 @@
                 android:hint="@string/onboarding_limit_hint"
                 android:inputType="number"
                 android:maxLines="1"
-                android:minHeight="48dp" />
+                android:minHeight="48dp"
+                android:textColor="@android:color/black" />
 
         </LinearLayout>
 
